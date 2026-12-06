@@ -3,6 +3,7 @@ title: News
 description: Developer news for Nomad Browser.
 ---
 
+- [Nomad 1.55: an everyday browser on Android](/posts/whats-new-in-1-55/) (December 6, 2026)
 - [Nomad 1.54: move from Arc, and sign in with passkeys](/posts/whats-new-in-1-54/) (December 5, 2026)
 - [Nomad 1.53: press ~ to open the terminal](/posts/whats-new-in-1-53/) (November 15, 2026)
 - [Nomad 1.52: version history and search for your drives](/posts/whats-new-in-1-52/) (November 14, 2026)
