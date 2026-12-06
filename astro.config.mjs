@@ -103,6 +103,7 @@ export default defineConfig({
           collapsed: true,
           items: [
             { label: 'All posts', slug: 'posts' },
+            'posts/whats-new-in-1-56',
             'posts/whats-new-in-1-55',
             'posts/whats-new-in-1-54',
             'posts/whats-new-in-1-53',
