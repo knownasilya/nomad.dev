@@ -3,6 +3,7 @@ title: News
 description: Developer news for Nomad Browser.
 ---
 
+- [Nomad 1.57: log in with a Persona on your phone](/posts/whats-new-in-1-57/) (December 7, 2026)
 - [Nomad 1.56: recent sites at a tap, and tabs that stay loaded](/posts/whats-new-in-1-56/) (December 6, 2026)
 - [Nomad 1.55: an everyday browser on Android](/posts/whats-new-in-1-55/) (December 6, 2026)
 - [Nomad 1.54: move from Arc, and sign in with passkeys](/posts/whats-new-in-1-54/) (December 5, 2026)
