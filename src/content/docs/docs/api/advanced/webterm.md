@@ -42,6 +42,32 @@ You can type `help` at any time to see a full list of available commands. Here a
   * **term ls**. List installed command pages.
   * **term install**. Install a new command page.
 
+## Linux commands (experimental)
+
+Nomad's desktop app can run real Linux programs in the terminal. It is off by default: turn on
+**Run Linux programs inside Nomad** in **Settings → Experimental**. That downloads about 20 MB, a
+small Alpine Linux that runs inside Nomad as WebAssembly (it is [unkernel](https://docs.unkernel.dev/)).
+
+Then put `linux` before a command:
+
+```bash
+linux ls -la
+linux wc -l *.md | sort -n
+linux sort -t, -k2 -n data/prices.csv > data/sorted.csv
+```
+
+- The whole line goes to the Linux shell, so pipes, `&&`, `;` and `>` work as they do there.
+- The drive you are in is the program's folder, and the only thing on your computer it can see. A
+  drive you can't edit is read-only there too. Your private drive can't be opened in it.
+- It has no internet until you turn on **Let it use the internet** in the same settings. With that
+  on, `linux sudo apk add python3` installs a program, and it stays installed. It reaches public
+  sites only, never your computer or home network. A program can send out what it can read in the
+  drive, so leave the internet off for drives you keep private.
+- Your AI can run `linux` when you ask it from the terminal with `?`. Each line waits for your yes.
+- Programs that draw a full screen (`vim`, `top`) don't work, and heavy computing is much slower
+  than on the computer itself. A command stops after 10 minutes.
+- **Reset** in Settings removes what you installed inside it. Your drives are not touched.
+
 ## Environment variables
 
 Webterm supports environment variables in its command invocations. These are words prefixed by a '$' dollar sign.
