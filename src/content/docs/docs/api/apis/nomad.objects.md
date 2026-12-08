@@ -169,6 +169,18 @@ Fired when the state changed, from this Device or another.
 - **Objects keep running.** A Device that writes the drive remembers the objects it opened and opens
   them again when Nomad starts, so alarms fire and visitors are answered with no page open.
 
+## Debugging
+
+Open `nomad://objects` (the **Objects Inspector**), or pick **Inspect objects** in a drive's site info
+→ Tools. For each object this Device runs, it shows:
+
+- the whole state, as the code keeps it (not what `view` gives a page)
+- every message in order, with who sent it and whether it applied or was refused, and why
+- the state right after any message: click it in the list
+- the pending alarms, with **Fire now** to run one at once
+- the code, and why it didn't load if it didn't
+- a form to call an action by hand (a real call, which every Device sees)
+
 ## Limits
 
 | | |
