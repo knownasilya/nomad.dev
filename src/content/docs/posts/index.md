@@ -3,6 +3,7 @@ title: News
 description: Developer news for Nomad Browser.
 ---
 
+- [Nomad 1.60: durable objects on your phone](/posts/whats-new-in-1-60/) (December 8, 2026)
 - [Nomad 1.59: an inspector for your durable objects](/posts/whats-new-in-1-59/) (December 7, 2026)
 - [Nomad 1.58: chat in your shared Spaces](/posts/whats-new-in-1-58/) (December 7, 2026)
 - [Nomad 1.57: log in with a Persona on your phone](/posts/whats-new-in-1-57/) (December 7, 2026)
