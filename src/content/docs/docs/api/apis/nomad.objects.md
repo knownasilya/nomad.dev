@@ -15,7 +15,9 @@ set, even when nobody has the page open.
 
 :::note
 `nomad.objects` works only on the pages of a **collaborative drive** (an Autobase drive), and only for
-that drive's own objects. Desktop runs objects today; the phone doesn't yet.
+that drive's own objects. Desktop and the phone both run them. The phone opens an object when a page
+of its drive asks for it, and runs it only while Nomad is open there, so leave alarms to a computer
+that writes the drive: it keeps its objects running with no page open.
 :::
 
 ## Writing an object
