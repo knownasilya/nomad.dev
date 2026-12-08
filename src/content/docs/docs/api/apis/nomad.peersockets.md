@@ -16,6 +16,11 @@ The peersocket channel is separated into "topics" which are string IDs. You choo
 Note: topics are specific to a hyperdrive. You can only send messages to peers connected to the same hyperdrive.
 :::
 
+:::note
+Peersockets work in drive pages on desktop and on the phone. They share one wire, so a page open on a
+phone and the same drive's page open on a computer talk to each other.
+:::
+
 Every peer has a "peer id" assigned. You send messages to specific peers by using their assigned peer id. You can get the current peers by calling `watch()` and handling the "join" and "leave" events.
 
 :::note
