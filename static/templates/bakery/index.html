@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bakery</title>
+  </head>
+  <body>
+    <header>
+      <span class="logo" aria-hidden="true">B</span>
+      <h1 id="title">Bakery</h1>
+      <span id="open-pill" class="pill" hidden></span>
+      <span id="who" class="pill" hidden></span>
+    </header>
+
+    <nav id="tabs" class="tabs" hidden>
+      <button class="tab" data-tab="counter" aria-selected="true">Counter</button>
+      <button class="tab" data-tab="kitchen" aria-selected="false">Kitchen <span id="kitchen-count" class="count"></span></button>
+    </nav>
+
+    <main>
+      <p id="banner" class="banner" hidden></p>
+
+      <section id="counter">
+        <div class="cols">
+          <form id="order-form" class="card">
+            <h2>Order for pickup</h2>
+            <ul id="menu" class="list menu"></ul>
+            <label for="name">Your name</label>
+            <input id="name" name="name" maxlength="60" autocomplete="name" required>
+            <label for="pickup">Pickup time</label>
+            <input id="pickup" name="pickup" type="datetime-local" required>
+            <label for="note">Note <span class="quiet">(optional)</span></label>
+            <input id="note" name="note" maxlength="200" placeholder="Sliced, extra crispy, …">
+            <div class="row">
+              <button class="btn primary" type="submit" id="place">Place order</button>
+              <span id="total" class="quiet"></span>
+            </div>
+            <p id="order-status" class="status" role="status"></p>
+          </form>
+          <section class="card">
+            <h2>Your orders</h2>
+            <ul id="mine" class="list"></ul>
+          </section>
+        </div>
+      </section>
+
+      <section id="kitchen" hidden>
+        <div class="board">
+          <section class="card"><h2>Waiting <span id="n-placed" class="quiet"></span></h2><ul id="col-placed" class="list"></ul></section>
+          <section class="card"><h2>In the oven <span id="n-baking" class="quiet"></span></h2><ul id="col-baking" class="list"></ul></section>
+          <section class="card"><h2>Ready <span id="n-ready" class="quiet"></span></h2><ul id="col-ready" class="list"></ul></section>
+        </div>
+        <div class="cols">
+          <section class="card">
+            <h2>Menu</h2>
+            <ul id="menu-edit" class="list"></ul>
+            <form id="add-item" class="row">
+              <input name="name" placeholder="New item" maxlength="40" required aria-label="New item name">
+              <input name="price" type="number" min="0" step="0.01" placeholder="Price" required aria-label="Price" class="price-input">
+              <button class="btn" type="submit">Add</button>
+            </form>
+          </section>
+          <section class="card">
+            <h2>Shop</h2>
+            <label class="check"><input type="checkbox" id="open-toggle"> Taking orders</label>
+            <p class="quiet" id="done-line"></p>
+            <div class="row"><button class="btn" id="tidy">Clear finished orders</button></div>
+            <p id="kitchen-status" class="status" role="status"></p>
+          </section>
+        </div>
+      </section>
+
+      <footer id="net" class="quiet"></footer>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f4ef; --surface: #fff; --text: #2a2420; --quiet: #75695f; --border: #e2d9ce;
+        --accent: #b5652b; --accent-text: #fff; --ok: #2e7d4f; --bad: #b3361f; --warn: #a86a00;
+        --badge: #f3e7da;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1c1a18; --surface: #262321; --text: #f2ece6; --quiet: #a99d92; --border: #3d3833;
+          --accent: #e08a4c; --accent-text: #1c1a18; --ok: #5fc48a; --bad: #ff7f6b; --warn: #f0b44c;
+          --badge: #3a2f26;
+        }
+      }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      body { margin: 0; font: 14px/1.45 system-ui, -apple-system, sans-serif; color: var(--text); background: var(--bg); }
+      header { display: flex; align-items: center; gap: 10px; padding: 0 20px; height: 50px; background: var(--surface); border-bottom: 1px solid var(--border); }
+      header h1 { flex: 1; margin: 0; font-size: 17px; font-weight: 600; }
+      .logo { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-text); font-weight: 700; font-size: 14px; }
+      .tabs { display: flex; gap: 4px; padding: 0 20px; background: var(--surface); border-bottom: 1px solid var(--border); }
+      .tab { font: inherit; background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 12px; color: var(--quiet); cursor: pointer; }
+      .tab[aria-selected=true] { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+      .count { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 99px; background: var(--accent); color: var(--accent-text); font-size: 11px; text-align: center; }
+      .count:empty { display: none; }
+      main { max-width: 1040px; margin: 0 auto; padding: 16px 20px 40px; display: flex; flex-direction: column; gap: 12px; }
+      main > section { display: flex; flex-direction: column; gap: 12px; }
+      h2 { margin: 0 0 10px; font-size: 15px; font-weight: 600; }
+      .cols { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; align-items: start; }
+      .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: start; }
+      @media (max-width: 760px) { .cols, .board { grid-template-columns: 1fr; } }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+      .pill { font-size: 12px; color: var(--quiet); border: 1px solid var(--border); border-radius: 99px; padding: 2px 10px; white-space: nowrap; }
+      .pill.open { color: var(--ok); border-color: var(--ok); }
+      .pill.closed { color: var(--bad); border-color: var(--bad); }
+      .banner { margin: 0; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--warn); color: var(--text); background: var(--surface); }
+      .quiet { color: var(--quiet); }
+      .status { margin: 8px 0 0; min-height: 1.45em; }
+      .status.ok { color: var(--ok); }
+      .status.bad { color: var(--bad); }
+      label { display: block; margin: 10px 0 4px; color: var(--quiet); font-size: 13px; }
+      label.check { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: 14px; margin: 0 0 8px; }
+      input { width: 100%; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+      input[type=checkbox] { width: auto; accent-color: var(--accent); }
+      .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+      .row input { flex: 1; width: auto; min-width: 0; }
+      .row .price-input { flex: 0 0 90px; }
+      .btn { font: inherit; cursor: pointer; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+      .btn:hover { border-color: var(--quiet); }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+      .btn.link { border: 0; background: none; color: var(--quiet); padding: 5px 6px; }
+      .btn.link:hover { color: var(--bad); }
+      .btn:disabled { opacity: .5; cursor: default; }
+      .icon-btn { font: inherit; width: 28px; height: 28px; display: inline-grid; place-items: center; cursor: pointer; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+      .icon-btn:hover:not(:disabled) { border-color: var(--quiet); }
+      .icon-btn:disabled { opacity: .4; cursor: default; }
+      .icon-btn svg { width: 14px; height: 14px; }
+      .list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 6px; }
+      .list:empty { display: none; }
+      .item { padding: 10px 12px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+      .item:first-child { border-top: 0; }
+      .item .grow { flex: 1; min-width: 0; }
+      .item .row { margin-top: 6px; }
+      .menu .qty { min-width: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+      .price { color: var(--quiet); font-variant-numeric: tabular-nums; }
+      .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 99px; background: var(--badge); white-space: nowrap; }
+      .badge.ready { background: var(--ok); color: var(--surface); }
+      .badge.late { background: var(--warn); color: var(--surface); }
+      .badge.cancelled { color: var(--quiet); }
+      .soldout { opacity: .55; }
+      .empty { color: var(--quiet); margin: 0; }
+      footer { font-size: 12px; text-align: center; }
+    </style>
+  </body>
+</html>
