@@ -1,0 +1,6 @@
+{
+  "title": "My Bakery",
+  "type": "nomad.dev/bakery",
+  "fallback": "/index.html",
+  "collaborative": true
+}

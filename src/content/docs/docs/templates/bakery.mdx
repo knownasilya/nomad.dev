@@ -1,0 +1,92 @@
+---
+title: Bakery Orders
+description: A bakery's order counter and kitchen board on one durable object (nomad.objects). Customers order, the staff bake, and a timer flags late pickups.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components'
+import ReadCode from '~/components/ReadCode.astro'
+import CreateDrive from '~/components/CreateDrive.astro'
+
+
+<CreateDrive
+  root="/templates/bakery"
+  title="My Bakery"
+  collaborative
+  files={[
+    '/index.html',
+    '/index.json',
+    '/app.js',
+    '/objects/orders.js'
+  ]}
+/>
+
+A small shop app built on [nomad.objects](/docs/api/apis/nomad.objects/). Customers pick from the
+menu and place an order for pickup. The staff see every order on a kitchen board and move it along:
+waiting, in the oven, ready, picked up. Half an hour after an order is ready, a timer marks it late,
+even if nobody has the page open.
+
+There is no server. All the bakery's logic is one file, `/objects/orders.js`, and every Device runs
+its actions in the same order, so the counter, the kitchen and a customer's laptop always agree.
+
+## Who's who
+
+- **Staff** are the people who can write the drive. You are, since you made it. Add the rest of the
+  staff from site info → **Editors**. Staff get a **Kitchen** tab with the board, the menu (add items,
+  mark them sold out) and a switch to stop taking orders.
+- **Customers** are everyone else who opens the drive's link. They see the menu and their own orders.
+  A customer's order goes through a staff Device that is online and is written there, so the bakery
+  needs one staff member's Nomad open to take orders. If nobody is online, the page says so.
+
+The object's actions check who is calling (`ctx.caller` is a staff Device's key, or `null` for a
+customer), so a customer can't start, finish or cancel orders, however they call the object.
+
+## How it works
+
+- `app.js` only reads the object (`orders.read()`), calls its actions (`orders.call('order', …)`)
+  and redraws on `change`. It has no rules of its own.
+- `objects/orders.js` holds the state (menu, orders, the next order number) and every rule: an order
+  needs a name, something on the menu that isn't sold out and a pickup time in the future.
+- `ready` sets an alarm with `ctx.schedule`, and `pickedUp` cancels it with `ctx.cancel`. When the
+  alarm is due, a staff Device runs the `late` action by itself.
+- "Your orders" are the orders this browser placed, kept in its `localStorage`.
+
+## Try it with two devices
+
+1. Create the drive and copy its link.
+2. Open the link in Nomad on another computer. You're a customer there: place an order.
+3. Watch it show up on the first computer's Kitchen tab, and move it to Ready. The customer's page
+   updates on its own.
+4. To make the other computer staff too, add it from site info → Editors.
+
+Change `objects/orders.js` (say, `LATE_AFTER`) in the editor and save: every Device runs the new code
+over the whole history of orders.
+
+## Source
+
+<Tabs>
+<TabItem label="/objects/orders.js">
+
+<ReadCode path="/templates/bakery/objects/orders.js" lang="js" />
+
+</TabItem>
+<TabItem label="/app.js">
+
+<ReadCode path="/templates/bakery/app.js" lang="js" />
+
+</TabItem>
+<TabItem label="/index.html">
+
+<ReadCode path="/templates/bakery/index.html" lang="html" />
+
+</TabItem>
+<TabItem label="/index.json">
+
+<ReadCode path="/templates/bakery/index.json" lang="json" />
+
+</TabItem>
+<TabItem label="LICENSE">
+
+<ReadCode path="/templates/LICENSE" lang="txt" />
+
+</TabItem>
+</Tabs>

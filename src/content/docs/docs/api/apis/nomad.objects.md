@@ -25,7 +25,8 @@ An object is the file `/objects/<name>.js` in your drive. Its default export has
 - `initial()`: the state before any message.
 - `actions`: one function per action, `(state, args, ctx)`. Change `state` in place, or return a new one.
   Throw to refuse the call: the message is kept but changes nothing, on every Device.
-- `view(state, ctx)` (optional): what a page gets from `read()`. Leave it out to give the whole state.
+- `view(state, ctx)` (optional): what a page gets from `read()`. Its `ctx` has `caller` (the reading
+  Device's writer key, or `null`), `writer` and `at`. Leave it out to give the whole state.
 
 ```javascript
 // /objects/orders.js
@@ -75,11 +76,11 @@ It must give the same answer on every Device, so:
 | Field | What it is |
 | --- | --- |
 | `ctx.caller` | The writer key (hex) of the Device that made the call, or `null` for a visitor's call or an alarm. |
-| `ctx.writer` | The writer key that appended the message (for a visitor's call, the Writer that relayed it). |
+| `ctx.writer` | `true` when a Writer made the call itself; `false` for a visitor's relayed call or an alarm. |
 | `ctx.at` | The message's time, in milliseconds. |
 | `ctx.id` | The message's id, unique. |
 | `ctx.seq` | Its place in the order. |
-| `ctx.alarm` | For an alarm, `{ key, id }`; otherwise `null`. |
+| `ctx.alarm` | For an alarm, its key; otherwise `null`. |
 | `ctx.random()` | The seeded random number generator. |
 | `ctx.schedule(at, action, args?, key?)` | Run `action` with `args` at time `at` (ms or a Date). Returns the alarm's key. Scheduling with a key that is already set replaces it. |
 | `ctx.cancel(key)` | Drop a pending alarm. |
@@ -89,6 +90,8 @@ checks and its key writes (or wrote) the drive. So `ctx.caller` is who really ca
 pretend to be someone else.
 
 ## Using an object from a page
+
+The [Bakery Orders template](/docs/templates/bakery/) is a whole app built this way.
 
 ```javascript
 const orders = nomad.objects.get('orders')
