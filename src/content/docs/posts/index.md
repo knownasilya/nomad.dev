@@ -3,6 +3,7 @@ title: News
 description: Developer news for Nomad Browser.
 ---
 
+- [Nomad 1.65: several lines in the terminal](/posts/whats-new-in-1-65/) (December 10, 2026)
 - [Nomad 1.64: open the terminal where you are](/posts/whats-new-in-1-64/) (December 10, 2026)
 - [Nomad 1.63: a side panel that keeps up](/posts/whats-new-in-1-63/) (December 10, 2026)
 - [Nomad 1.62: drop files into the editor](/posts/whats-new-in-1-62/) (December 10, 2026)
