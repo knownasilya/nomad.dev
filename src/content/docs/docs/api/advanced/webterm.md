@@ -63,7 +63,13 @@ linux sort -t, -k2 -n data/prices.csv > data/sorted.csv
   on, `linux sudo apk add python3` installs a program, and it stays installed. It reaches public
   sites only, never your computer or home network. A program can send out what it can read in the
   drive, so leave the internet off for drives you keep private.
-- Your AI can run `linux` when you ask it from the terminal with `?`. Each line waits for your yes.
+- Your AI can run Linux commands too: from the terminal with `?`, the AI sidebar, the @Assistant in
+  a Space's chat, your phone's AI panel (on your computer's machine), and other programs on your
+  computer that use Nomad's AI tools. Each command waits for your yes with the line shown, and a
+  sidebar or phone chat can allow the rest of its commands at once. A drive it works in is
+  read-only unless you let it change files there. If the machine can use the internet and the chat
+  has read your private data, every command asks, since a program could send that data anywhere.
+  See [`runLinux`](/docs/api/apis/nomad.ai/#tools-for-the-users-own-assistant).
 - Programs that draw a full screen (`vim`, `top`) don't work, and heavy computing is much slower
   than on the computer itself. A command stops after 10 minutes.
 - **Reset** in Settings removes what you installed inside it. Your drives are not touched.
