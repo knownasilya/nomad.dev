@@ -22,6 +22,13 @@ command [-s|--switch {param}] {param1} {param2}
 You can run several commands on one line with `;` (or `&&`, to stop when one fails) and write a command's
 output to a file with `>` or `>>`. There is no piping or sub-invocations. All commands translate to JavaScript functions which can be created using the [nomad.terminal API](/docs/api/apis/nomad.terminal).
 
+The command line takes several lines too. `Shift` + `Enter` adds a line, a line that ends with `\` carries
+on to the next one when you press `Enter`, and a paste keeps its lines. `Enter` runs it all like a small
+script: one command a line, in order, as if each line ended with `;`. A newline inside quotes stays in the
+word, so `write notes.md "first line` (`Shift` + `Enter`) `second line"` writes two lines. After `ai` or `?`,
+everything you typed or pasted is the question. `↑` and `↓` move between the lines, and reach your history
+from the first and the last one.
+
 ## Builtin commands
 
 You can type `help` at any time to see a full list of available commands. Here are some of the useful builtins:
