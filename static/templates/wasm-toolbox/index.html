@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wasm Toolbox</title>
+    <style>
+      :root {
+        --bg: #f5f5f7;
+        --card: #fff;
+        --ink: #1d1d1f;
+        --muted: #6e6e73;
+        --line: #e0e0e6;
+        --code-bg: #f0f0f4;
+        --accent: #6d4aff;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1c1c1e;
+          --card: #2c2c2e;
+          --ink: #f2f2f7;
+          --muted: #a1a1a8;
+          --line: #3a3a3c;
+          --code-bg: #232325;
+          --accent: #a08cff;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        padding: 40px 20px 80px;
+      }
+      main { max-width: 760px; margin: 0 auto; }
+      h1 { margin: 0 0 4px; font-size: 26px; display: flex; align-items: center; gap: 10px; }
+      h1 svg { color: var(--accent); }
+      .lead { color: var(--muted); margin: 0 0 24px; }
+      .hint {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--accent);
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin-bottom: 28px;
+      }
+      kbd {
+        border: 1px solid var(--line);
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        padding: 0 5px;
+        font: 13px ui-monospace, Menlo, monospace;
+        background: var(--card);
+      }
+      code, pre { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+      .tool {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px 18px;
+        margin-bottom: 14px;
+      }
+      .tool h2 { margin: 0 0 2px; font-size: 16px; }
+      .tool h2 code { background: none; padding: 0; font-size: 15px; color: var(--accent); }
+      .tool p { margin: 0 0 10px; color: var(--muted); }
+      .tool pre { margin: 0; background: var(--code-bg); border-radius: 7px; padding: 10px 12px; overflow-x: auto; }
+      h3 { margin: 32px 0 8px; font-size: 15px; }
+      ul { padding-left: 20px; }
+      li { margin-bottom: 4px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 17l6-5-6-5"/><path d="M12 19h8"/></svg>
+        <span id="title">Wasm Toolbox</span>
+      </h1>
+      <p class="lead">Small command-line tools, built for WebAssembly, that run in Nomad's drive terminal on the files in this drive.</p>
+
+      <div class="hint">
+        Press <kbd>~</kbd> on this page (or <kbd>Ctrl</kbd> + <kbd>`</kbd>) to open the terminal here, then try
+        <code>./bin/csvstats.wasm samples/harvest.csv --by crop</code>.
+      </div>
+
+      <section class="tool">
+        <h2><code>csv2md</code></h2>
+        <p>Turns a CSV file into a Markdown table, with number columns right-aligned.</p>
+        <pre>./bin/csv2md.wasm samples/harvest.csv
+./bin/csv2md.wasm samples/harvest.csv harvest.md</pre>
+      </section>
+
+      <section class="tool">
+        <h2><code>csvstats</code></h2>
+        <p>Count, sum, min, max and mean of each number column, or the totals for each value of one column.</p>
+        <pre>./bin/csvstats.wasm samples/harvest.csv
+./bin/csvstats.wasm samples/harvest.csv --by crop</pre>
+      </section>
+
+      <section class="tool">
+        <h2><code>wordfreq</code></h2>
+        <p>The words a text file uses most, as a small bar chart.</p>
+        <pre>./bin/wordfreq.wasm samples/journal.md --top 8</pre>
+      </section>
+
+      <section class="tool">
+        <h2><code>qr</code></h2>
+        <p>A QR code for a link or any text, saved as an SVG image you can open or put on a page.</p>
+        <pre>./bin/qr.wasm https://nomad.pages.dev
+./bin/qr.wasm "WIFI:T:WPA;S:Garden;P:tomatoes;;" qr/wifi.svg</pre>
+      </section>
+
+      <h3>How it works</h3>
+      <ul>
+        <li>Each tool is a <code>.wasm</code> file in <code>/bin</code>, built from the Rust code in <code>/source</code> with <code>cargo build --release --target wasm32-wasip1</code>.</li>
+        <li>The folder you run it in is the program's <code>/</code>. What it writes there is saved to the drive when it ends.</li>
+        <li>It has no network and sees nothing else on your computer, so a tool someone shares with you can only touch the folder you run it in.</li>
+        <li>Fork this drive to add your own tools: anything that builds for WASI preview 1 (Rust, C, Zig, Go) runs the same way.</li>
+      </ul>
+    </main>
+  </body>
+</html>

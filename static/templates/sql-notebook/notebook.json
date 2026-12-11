@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Harvest by crop",
+    "sql": "SELECT crop, round(sum(kg), 1) AS kg, count(*) AS picks\nFROM harvests\nGROUP BY crop\nORDER BY kg DESC;"
+  },
+  {
+    "title": "Which bed earns its space",
+    "sql": "SELECT b.name AS bed, b.sun, b.size_m2,\n       round(sum(h.kg) / b.size_m2, 2) AS kg_per_m2\nFROM beds b JOIN harvests h ON h.bed = b.name\nGROUP BY b.name\nORDER BY kg_per_m2 DESC;"
+  },
+  {
+    "title": "Month by month",
+    "sql": "SELECT substr(day, 1, 7) AS month, round(sum(kg), 1) AS kg,\n       group_concat(DISTINCT crop) AS crops\nFROM harvests\nGROUP BY month;"
+  },
+  {
+    "title": "Log today's picking",
+    "sql": "INSERT INTO harvests (day, bed, crop, kg)\nVALUES (date('now'), 'East', 'Squash', 4.2);"
+  }
+]

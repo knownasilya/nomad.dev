@@ -1,0 +1,90 @@
+---
+title: SQL Notebook
+description: A real SQLite database in a drive. SQLite runs in the page as WebAssembly, the database is a file in the drive, and your saved queries sync with it.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components'
+import ReadCode from '~/components/ReadCode.astro'
+import CreateDrive from '~/components/CreateDrive.astro'
+
+
+<CreateDrive
+  root="/templates/sql-notebook"
+  title="SQL Notebook"
+  files={[
+    '/index.html',
+    '/index.json',
+    '/app.js',
+    '/notebook.json',
+    '/data/garden.sqlite',
+    '/lib/sql-wasm.js',
+    '/lib/sql-wasm.wasm',
+    '/lib/LICENSE-sql.js.txt'
+  ]}
+/>
+
+A notebook of SQL queries over a SQLite database that lives in the drive. There is no server and no
+database service: SQLite itself is compiled to WebAssembly ([sql.js](https://sql.js.org/)) and runs
+in the page, and the database is an ordinary file, `/data/garden.sqlite`, so it syncs to your other
+Devices and to anyone you share the drive with, like any other file.
+
+![The SQL Notebook in light and dark: the beds and harvests tables on the left, and the Harvest by crop query with its result, tomatoes first at 22 kg](/docs/wasm-and-linux/notebook.webp)
+
+It starts with a small garden log (beds and the harvests from them) and four saved queries. Change a
+query and press **Run** (or `Ctrl` + `Enter`), add your own, or start a fresh database with
+**New**. **Import…** copies a `.sqlite` or `.db` file from your computer into the drive's `/data`
+folder, so you can open data you already have.
+
+## How it works
+
+- `/lib/sql-wasm.wasm` is SQLite. `app.js` loads it with `initSqlJs()`, reads the database file from
+  the drive with `nomad.fs.readFile(path, 'base64')`, and opens it in memory.
+- A query that changes the database (`INSERT`, `UPDATE`, `CREATE TABLE`, …) writes the whole file
+  back with `nomad.fs.writeFile(path, base64, 'base64')`. Reads never write.
+- The queries themselves are kept in `/notebook.json`, as text, so they diff and sync nicely.
+- If you can't edit the drive (someone shared it with you), the notebook still runs every query, on
+  a copy in the tab. Nothing you change is saved.
+
+## Good to know
+
+- It's a single-writer drive. A SQLite file is written whole, so two people changing the same
+  database at once would overwrite each other. For data many people change together, use a
+  collaborative drive and [nomad.objects](/docs/api/apis/nomad.objects/), or keep one database file
+  per person.
+- On Nomad for Android the notebook opens and runs queries, but a drive page there can't write
+  files yet, so changes stay in the tab.
+- The same pattern works for any WebAssembly build that reads and writes bytes: see
+  [Build with WebAssembly and Linux](/docs/api/developers/wasm-and-linux/).
+
+## Source
+
+<Tabs>
+<TabItem label="/app.js">
+
+<ReadCode path="/templates/sql-notebook/app.js" lang="js" />
+
+</TabItem>
+<TabItem label="/index.html">
+
+<ReadCode path="/templates/sql-notebook/index.html" lang="html" />
+
+</TabItem>
+<TabItem label="/notebook.json">
+
+<ReadCode path="/templates/sql-notebook/notebook.json" lang="json" />
+
+</TabItem>
+<TabItem label="/index.json">
+
+<ReadCode path="/templates/sql-notebook/index.json" lang="json" />
+
+</TabItem>
+<TabItem label="LICENSE">
+
+<ReadCode path="/templates/LICENSE" lang="txt" />
+
+`/lib/sql-wasm.js` and `/lib/sql-wasm.wasm` are [sql.js](https://github.com/sql-js/sql.js) 1.17.0
+(MIT, its license is `/lib/LICENSE-sql.js.txt` in the drive). SQLite is in the public domain.
+
+</TabItem>
+</Tabs>

@@ -1,0 +1,16 @@
+[package]
+name = "toolbox"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Small command-line tools for the Nomad drive terminal, built for wasm32-wasip1"
+
+[dependencies]
+qrcodegen = "1.8"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

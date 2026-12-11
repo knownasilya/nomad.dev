@@ -1,0 +1,108 @@
+---
+title: Wasm Toolbox
+description: Command-line tools built for WebAssembly (WASI) that run in Nomad's drive terminal on the files in a drive, with no install and no access to anything else.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components'
+import ReadCode from '~/components/ReadCode.astro'
+import CreateDrive from '~/components/CreateDrive.astro'
+
+
+<CreateDrive
+  root="/templates/wasm-toolbox"
+  title="Wasm Toolbox"
+  files={[
+    '/index.html',
+    '/index.json',
+    '/bin/csv2md.wasm',
+    '/bin/csvstats.wasm',
+    '/bin/wordfreq.wasm',
+    '/bin/qr.wasm',
+    '/samples/harvest.csv',
+    '/samples/journal.md',
+    '/source/Cargo.toml',
+    '/source/Cargo.lock',
+    '/source/src/lib.rs',
+    '/source/src/bin/csv2md.rs',
+    '/source/src/bin/csvstats.rs',
+    '/source/src/bin/wordfreq.rs',
+    '/source/src/bin/qr.rs'
+  ]}
+/>
+
+A drive of small command-line programs, each a `.wasm` file in `/bin`. Open the drive, press `~`
+to open the [drive terminal](/docs/api/advanced/webterm/#webassembly-programs) and run one on the
+files in the drive:
+
+```bash
+./bin/csvstats.wasm samples/harvest.csv --by crop
+./bin/wordfreq.wasm samples/journal.md --top 6
+./bin/csv2md.wasm samples/harvest.csv tables/harvest.md
+./bin/qr.wasm https://nomad.pages.dev qr/nomad.svg
+```
+
+![The drive terminal in light and dark running the toolbox: harvest totals by crop, a word count with bars, a CSV turned into tables/harvest.md, and a QR code saved as qr/nomad.svg](/docs/wasm-and-linux/toolbox.webp)
+
+| Tool | What it does |
+|---|---|
+| `csv2md file.csv [out.md]` | turns a CSV file into a Markdown table |
+| `csvstats file.csv [--by COLUMN]` | count, sum, min, max and mean of each number column, or totals per value of a column |
+| `wordfreq file [--top N]` | the words a text file uses most, as bars |
+| `qr TEXT [out.svg]` | a QR code for a link or any text, saved as an SVG image |
+
+## Why this is useful
+
+- **Nothing to install.** The tools are files in a drive. Share the drive's link and the other
+  person runs the same tools, at the same version, on their own files.
+- **Safe to run.** A WebAssembly program sees only the folder you run it in, has no network, and
+  can't reach anything else on the computer. What it writes is saved to the drive when it ends, and
+  `versions` shows (and `restore` undoes) the change.
+- **Any language.** The toolbox is Rust, in `/source`, built with
+  `cargo build --release --target wasm32-wasip1`. C, Zig, Go and others build for WASI preview 1
+  too. Fork the drive and put your own `.wasm` in `/bin`.
+- **Your AI can use them.** Ask the terminal's AI (`? total the harvest by crop`) and it can run a
+  tool after your yes.
+
+The drive terminal and its `wasm` command are on Nomad's desktop app.
+
+## Source
+
+<Tabs>
+<TabItem label="/source/src/bin/csvstats.rs">
+
+<ReadCode path="/templates/wasm-toolbox/source/src/bin/csvstats.rs" lang="rust" />
+
+</TabItem>
+<TabItem label="/source/src/bin/csv2md.rs">
+
+<ReadCode path="/templates/wasm-toolbox/source/src/bin/csv2md.rs" lang="rust" />
+
+</TabItem>
+<TabItem label="/source/src/bin/wordfreq.rs">
+
+<ReadCode path="/templates/wasm-toolbox/source/src/bin/wordfreq.rs" lang="rust" />
+
+</TabItem>
+<TabItem label="/source/src/bin/qr.rs">
+
+<ReadCode path="/templates/wasm-toolbox/source/src/bin/qr.rs" lang="rust" />
+
+</TabItem>
+<TabItem label="/source/src/lib.rs">
+
+<ReadCode path="/templates/wasm-toolbox/source/src/lib.rs" lang="rust" />
+
+</TabItem>
+<TabItem label="/source/Cargo.toml">
+
+<ReadCode path="/templates/wasm-toolbox/source/Cargo.toml" lang="toml" />
+
+</TabItem>
+<TabItem label="LICENSE">
+
+<ReadCode path="/templates/LICENSE" lang="txt" />
+
+`qr` uses the [qrcodegen](https://crates.io/crates/qrcodegen) crate (MIT).
+
+</TabItem>
+</Tabs>

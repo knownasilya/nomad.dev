@@ -1,0 +1,4 @@
+{
+  "title": "Wasm Toolbox",
+  "description": "Command-line tools built for WebAssembly (WASI). Run them in Nomad's drive terminal, on your own files, with no install."
+}
