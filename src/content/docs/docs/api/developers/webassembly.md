@@ -63,3 +63,23 @@ Leave it off unless the app needs threads. An isolated page:
 - **Nomad on Android** runs plain WebAssembly in drive pages, but its WebView doesn't give pages
   `SharedArrayBuffer`, so `crossOriginIsolated` stays `false` there. Ship a single-threaded build as
   the fallback.
+
+## In AI code and Jobs
+
+The code your AI runs with its `execute` tool, and a Job's `job.js`, can run WebAssembly too. Read
+the file with `readDriveFile` and `base64: true` (up to 16 MB), then instantiate it:
+
+```js
+import { nomad } from 'nomad:runtime'
+
+export default async function main() {
+  const b64 = await nomad.readDriveFile({ path: '/bin/add.wasm', base64: true })
+  const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))
+  const { instance } = await WebAssembly.instantiate(bytes)
+  return instance.exports.add(40, 2)
+}
+```
+
+That code has no WASI imports. A command-line program built for WASI runs in the
+[drive terminal](/docs/api/advanced/webterm/#webassembly-programs) instead: `wasm ./tool.wasm args`.
+

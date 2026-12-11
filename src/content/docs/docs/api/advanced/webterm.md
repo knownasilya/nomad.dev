@@ -49,6 +49,82 @@ You can type `help` at any time to see a full list of available commands. Here a
   * **term ls**. List installed command pages.
   * **term install**. Install a new command page.
 
+## WebAssembly programs
+
+`wasm` runs a command-line program built for WebAssembly with WASI (`wasm32-wasi`, preview 1), the
+kind Rust, C, Go, Zig and others build. Keep the `.wasm` file in a drive and run it from any folder:
+
+```bash
+wasm ./bin/convert.wasm data.csv out.json
+./bin/convert.wasm data.csv out.json      # the same
+```
+
+![The drive terminal runs ./bin/tool.wasm upper notes.txt out/NOTES.txt, which writes out/NOTES.txt; cat shows it in capitals; a second program ends with exit code 3](/docs/webterm/wasm-light.webp)
+
+- The folder you are in is the program's `/`. It reads and writes files there, and when it ends,
+  what it wrote, made or removed is saved to the drive. `versions` shows the change and `restore`
+  puts a file back. Nomad's own records in the drive (`/.data`) are left out.
+- Its arguments are passed as you typed them, so its own flags work (`./tool.wasm --help`).
+- It has no network and sees nothing else on your computer. It runs in the page, in a worker, and
+  `Ctrl` + `C` stops it; a stopped program keeps none of its changes.
+- The folder is loaded into memory first, so it can hold up to 2,000 files and 64 MB.
+- Output that goes to stderr is tinted. A program that exits with a code other than 0 shows it.
+- Your AI can run one from the terminal with `?` too, after your yes. **Allow for this chat** lets
+  it run the same program again without asking.
+
+Code your AI runs (and a Job's `job.js`) can load a `.wasm` from a drive too: see
+[WebAssembly](/docs/api/developers/webassembly/#in-ai-code-and-jobs).
+
+## HTTP requests
+
+`http` sends one request and shows the answer. It is written like [HTTPie](https://httpie.io/docs/cli):
+
+```bash
+http api.github.com/repos/knownasilya/nomad
+http POST api.example.com/notes title=Frost tags:='["garden"]' Accept:application/json
+http api.example.com/search q==garlic -h
+http api.github.com/user --secret GITHUB_TOKEN
+```
+
+![http api.github.com/user with --secret GITHUB_TOKEN shows the status line, headers and a colored JSON body, where the token shows as [secret GITHUB_TOKEN]; then an --offline POST shows the request it would send](/docs/webterm/http-light.webp)
+
+After the address, each item says what it adds:
+
+| Item | Adds |
+|---|---|
+| `Name:value` | a header |
+| `field=value` | a JSON string field (a form field with `--form`) |
+| `field:=json` | a raw JSON value: `count:=3`, `done:=true`, `tags:='["a","b"]'` |
+| `param==value` | a query string parameter |
+
+With fields the method is `POST`, else `GET`; name another before the address (`http PUT …`). An
+address without a scheme is `https://`, unlike HTTPie, so a secret never goes out unencrypted by
+accident. `:3000/path` is short for `localhost:3000/path`.
+
+| Option | |
+|---|---|
+| `--secret NAME`, `-s NAME` | add a saved secret (repeat it, or `-s A,B`) |
+| `--form`, `-f` | send the fields as a form instead of JSON |
+| `--raw TEXT` | send this text as the body |
+| `--headers`, `-h` / `--body`, `-b` | show only the response's headers, or only its body |
+| `--verbose`, `-v` | show the request too |
+| `--print WHAT`, `-p WHAT` | `H` request headers, `B` request body, `h` response headers, `b` response body |
+| `--offline` | show the request without sending it |
+
+`> file` saves only the body, as HTTPie does when its output isn't a terminal.
+
+### Secrets
+
+`--secret NAME` uses one of the secrets you keep in **My Library → Secrets**. Nomad adds its value
+where you set it to go (a header such as `Authorization: Bearer …`, the query string, a body field,
+or the whole URL for a webhook), and only to the hosts you listed for it. The value never reaches
+the terminal page: Nomad sends the request itself and takes every secret's value back out of the
+answer, which shows `[secret NAME]` instead. Requests to your own computer are refused, and a
+private address on your network needs a secret for that host.
+
+Your AI can run `http` from the terminal too, and it asks you every time, with the line shown.
+For its own requests it uses `httpRequest`, which follows the same rules.
+
 ## Linux commands (experimental)
 
 Nomad's desktop app can run real Linux programs in the terminal. It is off by default: turn on
