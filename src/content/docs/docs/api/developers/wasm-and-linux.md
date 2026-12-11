@@ -106,7 +106,8 @@ Your own AI can use the same tools, always with you in the loop:
 - **Linux commands.** The AI sidebar, the terminal's `?`, the @Assistant in a Space's chat, the
   phone's AI panel and other programs on your computer can run Linux commands (`runLinux`) after your
   yes for each one. So the AI can run a script, a build or `git status` on a drive and read the
-  result. A drive is mounted read-only unless you let it change files.
+  result. A drive is mounted read-only unless you let it change files. When a command needs more
+  memory, processors or disk, the AI asks you to [make the machine bigger](/docs/api/advanced/webterm/#the-machines-size).
 - **WebAssembly in its code.** The code the AI runs with `execute`, and a Job's `job.js`, can load a
   `.wasm` from a drive with `readDriveFile` and `base64: true`, and call it.
 - **Requests with your secrets.** The terminal's `http` command and the AI's `httpRequest` add an

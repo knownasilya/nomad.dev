@@ -162,6 +162,29 @@ linux sort -t, -k2 -n data/prices.csv > data/sorted.csv
   than on the computer itself. A command stops after 10 minutes.
 - **Reset** in Settings removes what you installed inside it. Your drives are not touched.
 
+### The machine's size
+
+It starts with 1 GB of memory, one processor and a 4 GB disk. Under **Size** in the same settings
+you can give it more:
+
+| | Choices | Notes |
+| --- | --- | --- |
+| Memory | 512 MB to 4 GB | Up to half of your computer's memory. Compilers, builds and big data need more. |
+| Processors | 1 to 16 | Up to your computer's own. Helps programs that do several things at once (`make -j`); each one is slower than your computer's. |
+| Disk | 4 to 128 GB | Where installed programs go. It takes only the space it fills, and it can grow but not shrink. **Reset** empties it and keeps the size. |
+
+A new size takes a restart. The machine restarts at once if nothing is running in it, otherwise
+before the next command once the running ones end, and what you installed stays.
+
+Your AI can ask for more when it needs it. When a command runs out of memory or disk space, or
+before work that plainly needs more (a large build, a big download), it asks with the sizes it
+wants and why, and the machine grows only if you say yes. Every request asks; none is kept for the
+chat. See [`growLinuxMachine`](/docs/api/apis/nomad.ai/#tools-for-the-users-own-assistant).
+
+![Settings → Experimental in light and dark: the Linux machine's Size section with Memory 2 GB, Processors 4 and Disk 16 GB, above its Running status](/docs/webterm/linux-size.webp)
+
+![The prompt in light and dark: the AI assistant wants to make your Linux machine bigger, memory 1 GB to 2 GB and disk 4 GB to 16 GB, with its reason](/docs/webterm/linux-grow-prompt.webp)
+
 ## Environment variables
 
 Webterm supports environment variables in its command invocations. These are words prefixed by a '$' dollar sign.
