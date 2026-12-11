@@ -1,0 +1,5 @@
+{
+  "title": "SQL Notebook",
+  "description": "A SQLite database that lives in this drive, with saved queries you can run and change.",
+  "fallback": "/index.html"
+}

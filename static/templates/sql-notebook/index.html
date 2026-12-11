@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SQL Notebook</title>
+    <style>
+      :root {
+        --bg: #f5f5f7;
+        --card: #fff;
+        --ink: #1d1d1f;
+        --muted: #6e6e73;
+        --line: #e0e0e6;
+        --soft: #f0f0f4;
+        --accent: #0a6cff;
+        --accent-ink: #fff;
+        --ok: #1a7f37;
+        --danger: #c4001a;
+        --code-bg: #fafafc;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1c1c1e;
+          --card: #2c2c2e;
+          --ink: #f2f2f7;
+          --muted: #a1a1a8;
+          --line: #3a3a3c;
+          --soft: #343438;
+          --accent: #3d8bff;
+          --ok: #4ac26b;
+          --danger: #ff6961;
+          --code-bg: #242426;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      button, select, input, textarea { font: inherit; color: inherit; }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 12px 20px;
+        border-bottom: 1px solid var(--line);
+        background: var(--card);
+        position: sticky;
+        top: 0;
+        z-index: 2;
+      }
+      header h1 { font-size: 16px; margin: 0 8px 0 0; display: flex; align-items: center; gap: 8px; }
+      header h1 svg { color: var(--accent); }
+      .spacer { flex: 1; }
+      select, .btn {
+        border: 1px solid var(--line);
+        background: var(--card);
+        border-radius: 7px;
+        padding: 5px 10px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn:hover, select:hover { background: var(--soft); }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn.primary:hover { filter: brightness(1.08); }
+      .icon-btn {
+        border: 0;
+        background: none;
+        border-radius: 6px;
+        padding: 5px;
+        cursor: pointer;
+        color: var(--muted);
+        display: inline-flex;
+      }
+      .icon-btn:hover { background: var(--soft); color: var(--ink); }
+      .status { color: var(--muted); font-size: 13px; }
+      .status.ok { color: var(--ok); }
+      .status.warn { color: var(--danger); }
+      .layout { display: grid; grid-template-columns: 230px 1fr; gap: 20px; padding: 20px; max-width: 1200px; margin: 0 auto; }
+      @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+      aside h2, .cells h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 8px; }
+      .table {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        margin-bottom: 10px;
+        overflow: hidden;
+      }
+      .table button {
+        width: 100%;
+        text-align: left;
+        border: 0;
+        background: none;
+        padding: 7px 10px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+      }
+      .table button:hover { background: var(--soft); }
+      .table button span { color: var(--muted); font-weight: 400; font-size: 12px; }
+      .table ul { list-style: none; margin: 0; padding: 0 10px 8px; font-size: 12.5px; }
+      .table li { display: flex; justify-content: space-between; gap: 8px; color: var(--ink); }
+      .table li code { color: var(--muted); font-size: 11.5px; }
+      .about { font-size: 12.5px; color: var(--muted); }
+      .about code { font-size: 12px; }
+      .cell {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        margin-bottom: 16px;
+      }
+      .cell-head { display: flex; align-items: center; gap: 6px; padding: 8px 8px 0 12px; }
+      .cell-head input {
+        flex: 1;
+        border: 0;
+        background: none;
+        font-weight: 600;
+        padding: 4px 0;
+        outline: none;
+      }
+      textarea {
+        display: block;
+        width: calc(100% - 24px);
+        margin: 6px 12px 0;
+        min-height: 60px;
+        resize: vertical;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: var(--code-bg);
+        padding: 8px 10px;
+        font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        outline: none;
+      }
+      textarea:focus { border-color: var(--accent); }
+      .cell-foot { display: flex; align-items: center; gap: 10px; padding: 8px 12px; }
+      .cell-foot kbd { font-size: 11px; color: var(--muted); }
+      .result { border-top: 1px solid var(--line); max-height: 340px; overflow: auto; }
+      .result:empty { display: none; }
+      .result table { border-collapse: collapse; width: 100%; font-size: 13px; }
+      .result th, .result td { padding: 5px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+      .result th { position: sticky; top: 0; background: var(--soft); font-weight: 600; }
+      .result .num { text-align: right; font-variant-numeric: tabular-nums; }
+      .result td.null { color: var(--muted); font-style: italic; }
+      .result .msg { padding: 8px 12px; color: var(--muted); }
+      .result .err { padding: 8px 12px; color: var(--danger); font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; }
+      .add { width: 100%; justify-content: center; padding: 10px; border-style: dashed; }
+      .notice { text-align: center; color: var(--muted); padding: 60px 20px; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+        <span id="title">SQL Notebook</span>
+      </h1>
+      <label class="status" for="db">Database</label>
+      <select id="db" aria-label="Database"></select>
+      <button class="btn" id="new-db" title="Make a new, empty database in this drive">New</button>
+      <button class="btn" id="import-db" title="Copy a .sqlite or .db file from your computer into this drive">Import…</button>
+      <input type="file" id="file" accept=".sqlite,.sqlite3,.db" hidden />
+      <span class="spacer"></span>
+      <span class="status" id="status" role="status">Loading SQLite…</span>
+    </header>
+    <div class="layout">
+      <aside>
+        <h2>Tables</h2>
+        <div id="tables"></div>
+        <p class="about">
+          SQLite runs in this page as WebAssembly (<code>/lib/sql-wasm.wasm</code>). The database is the file
+          <code id="db-path">/data/garden.sqlite</code> in this drive, so it syncs with the drive.
+        </p>
+      </aside>
+      <main class="cells">
+        <h2>Queries</h2>
+        <div id="cells"></div>
+        <button class="btn add" id="add">+ Add a query</button>
+      </main>
+    </div>
+    <script src="/lib/sql-wasm.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

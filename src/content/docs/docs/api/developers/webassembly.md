@@ -12,6 +12,9 @@ const { instance } = await WebAssembly.instantiateStreaming(fetch('/app.wasm'))
 instance.exports.main()
 ```
 
+For what this makes possible, with templates to start from (a SQLite notebook, a toolbox of
+command-line programs), see [Build with WebAssembly and Linux](/docs/api/developers/wasm-and-linux/).
+
 Use absolute paths (`/app.wasm`, `/app.js`) when the drive has a [`fallback`](/docs/api/developers/frontends/)
 shell, because the shell is served for any route.
 
