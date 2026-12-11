@@ -67,15 +67,15 @@ A page's chat stays on its own Drive: the one it is served from, or `driveUrl`. 
 
 | Tool | What it does | Available when |
 |------|--------------|----------------|
-| `readDriveFile({ path })` | Read a text file from the Drive | Always |
+| `readDriveFile({ path })` | Read a text file from the Drive. For a picture or other binary file it says the file is there and its size | Always |
 | `listDriveFiles({ path })` | List a directory in the Drive | Always |
 | `fetchUrl({ url })` | Fetch the text of an `http`/`https` URL | Always |
-| `writeDriveFile({ path, content })` | Write a text file to the Drive. Asks the user for permission to change the Drive | Unless `allowWrite: false` |
+| `writeDriveFile({ path, content })` or `writeDriveFile({ path, base64 })` | Write a file to the Drive: text as `content`, or a picture, model or any other binary file as `base64`. Asks the user for permission to change the Drive | Unless `allowWrite: false` |
 | `readCurrentPage({ offset? })` | Read the visible text of the page that called `chat()`. A long page comes in parts (see below) | On this device (not over the AI Bridge) |
 | `screenshotCurrentPage()` | Take a screenshot of that page and show it to the model | The model accepts images (`allowVision: true`), on this device |
 | `saveScratch({ key, value, note? })`, `readScratch({ key })`, `listScratch()`, `deleteScratch({ key })` | Keep what the model looked up (text or any JSON value) to use again later in the turn, without fetching it again (see below) | Always |
 
-When the drive is in [Draft Mode](/docs/api/apis/nomad.fs/#draft-mode), or the chat runs over the AI Bridge (the phone's AI panel, or a page on another device), `writeDriveFile` stages the file in the drive's Draft instead of writing it live, and `readDriveFile` and `listDriveFiles` read the Draft, so the model sees its own edits. The user publishes or discards the Draft.
+When the drive is in [Draft Mode](/docs/api/apis/nomad.fs/#draft-mode), or the chat runs over the AI Bridge (the phone's AI panel, or a page on another device), `writeDriveFile` stages the file in the drive's Draft instead of writing it live, and `readDriveFile` and `listDriveFiles` read the Draft, so the model sees its own edits. A Draft holds any kind of file up to 8 MB each, binary files included. The user publishes or discards the Draft.
 
 **Long text comes in parts.** `readCurrentPage`, `readNote`, `readReaderPost` and a Job's `openPage` give at most 20,000 characters at a time, so one long page or Note can't fill the model's context. A part that isn't the whole text says which characters it holds and where the next one starts: `readNote`, `readReaderPost` and `openPage` add `offset`, `length`, `nextOffset` (until the last part) and a `part` note to their result, and `readCurrentPage` puts the note after the text. The model reads on by calling the same tool again with `offset` set to that number. Before it rewrites a long Note with `writeNote`, which replaces the whole Note, it reads every part.
 
@@ -122,7 +122,7 @@ When the assistant makes or changes something, it links to it in its answer. Not
 |-----------|--------|------|
 | `start` | `id`, `parentId?`, `name`, `summary` | A tool call starts. `summary` says what it does in plain words |
 | `end` | `id`, `error?` | That call finished. `error` is set when it failed |
-| `write` | `drive`, `path`, `priorContent`, `draft` | `writeDriveFile` changed a file. `priorContent` is `null` for a new file |
+| `write` | `drive`, `path`, `priorContent`, `draft` | `writeDriveFile` (or a Linux command, in a Draft) changed a file. `priorContent` is `null` for a new file, the old text for a text file, and `{ base64 }` for a binary file (`{ size }` alone past 1 MB) |
 | `screenshot` | `imageDataUrl` | `screenshotCurrentPage` took a picture of the page |
 | `note` | `summary` | Something the user should know, such as page tools that were not allowed |
 

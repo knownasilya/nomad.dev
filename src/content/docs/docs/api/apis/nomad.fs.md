@@ -130,7 +130,9 @@ await drive.approveRequest(writerKey)
 Stage edits to a drive **privately** — synced across *your own* devices but invisible to every other
 peer — until you **Publish**. Backed by your Vault (ADR-0012), so a Draft never enters the drive's
 replicated log. While Draft Mode is on, `put`/`writeFile`/`del` stage instead of going live; reads stay
-on the published view unless you pass `{ draft: true }` to preview the merge.
+on the published view unless you pass `{ draft: true }` to preview the merge. A Draft holds any kind of
+file, text or binary, up to 8 MB each; a bigger write in Draft Mode is refused, because the Draft keeps
+its files in your Vault and a bigger one couldn't sync to your other devices.
 
 * **beginDraft(url)** / **endDraft(url)** — Turn a drive's Draft Mode on/off. `{ on }`.
 * **draftStatus(url)** — `{ mode, changes: [{ path, op: 'put'|'del', conflict }] }`. `conflict` is true when the base moved under a staged path since it was staged.
