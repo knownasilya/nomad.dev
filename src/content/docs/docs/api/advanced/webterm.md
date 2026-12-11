@@ -185,6 +185,13 @@ chat. See [`growLinuxMachine`](/docs/api/apis/nomad.ai/#tools-for-the-users-own-
 
 ![The prompt in light and dark: the AI assistant wants to make your Linux machine bigger, memory 1 GB to 2 GB and disk 4 GB to 16 GB, with its reason](/docs/webterm/linux-grow-prompt.webp)
 
+While the machine runs, **Usage** in the same settings graphs what it uses, read inside the
+machine every 2 seconds: its processors and memory over the last 3 minutes, each processor's share
+right now, and how full its disk is. It helps you tell whether a slow or failing command needs a
+bigger size. The graphs empty when the machine stops.
+
+![Settings → Experimental in light and dark: the Linux machine's Usage graphs, processors busy then idle over the last 3 minutes, memory climbing to a 714 MB peak of 1.9 GB, and the disk 11% full](/docs/webterm/linux-usage.webp)
+
 ## Environment variables
 
 Webterm supports environment variables in its command invocations. These are words prefixed by a '$' dollar sign.
