@@ -67,7 +67,7 @@ A page's chat stays on its own Drive: the one it is served from, or `driveUrl`. 
 
 | Tool | What it does | Available when |
 |------|--------------|----------------|
-| `readDriveFile({ path })` | Read a text file from the Drive. For a picture or other binary file it says the file is there and its size | Always |
+| `readDriveFile({ path, base64? })` | Read a text file from the Drive. For a picture or other binary file it says the file is there and its size; with `base64: true` it returns the file's bytes as base64 (up to 16 MB), so code can run a `.wasm` file | Always |
 | `listDriveFiles({ path })` | List a directory in the Drive | Always |
 | `fetchUrl({ url })` | Fetch the text of an `http`/`https` URL | Always |
 | `writeDriveFile({ path, content })` or `writeDriveFile({ path, base64 })` | Write a file to the Drive: text as `content`, or a picture, model or any other binary file as `base64`. Asks the user for permission to change the Drive | Unless `allowWrite: false` |

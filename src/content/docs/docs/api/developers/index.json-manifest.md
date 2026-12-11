@@ -54,6 +54,12 @@ The explorer sidebar and drive view use this image to represent the drive. If om
 { "fallback": "/index.html" }
 ```
 
+**crossOriginIsolated** Boolean. When `true`, every file of the drive is served with `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: credentialless`, so its pages are cross-origin isolated and get `SharedArrayBuffer`, which threaded WebAssembly needs. Plain WebAssembly works without it. Isolation has costs (popups from other sites lose `window.opener`, and another site's `<iframe>` needs its own COEP or the `credentialless` attribute); see [WebAssembly in drive apps](/docs/api/developers/webassembly/).
+
+```json
+{ "crossOriginIsolated": true }
+```
+
 **ai** Boolean or String. Gives this Drive's pages a system prompt for [`nomad.ai`](/docs/api/apis/nomad.ai/). It sets the prompt only: the model is always the user's choice. See the `nomad.ai` docs for the resolution order (Drive → Space default → no prompt).
 
 - **`true`** — use this Drive's own `/ai/system.md`.
