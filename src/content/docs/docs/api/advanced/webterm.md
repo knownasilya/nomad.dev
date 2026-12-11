@@ -72,8 +72,13 @@ linux sort -t, -k2 -n data/prices.csv > data/sorted.csv
   drive, so leave the internet off for drives you keep private.
 - Your AI can run Linux commands too: from the terminal with `?`, the AI sidebar, the @Assistant in
   a Space's chat, your phone's AI panel (on your computer's machine), and other programs on your
-  computer that use Nomad's AI tools. Each command waits for your yes with the line shown, and a
-  sidebar or phone chat can allow the rest of its commands at once. A drive it works in is
+  computer that use Nomad's AI tools. Each command waits for your yes with the line shown. In a
+  sidebar or phone chat the prompt also offers to allow commands like this one for the rest of the
+  chat (the same programs, and the subcommand or script where there is one: `git status`,
+  `npm run build`, `python3 gen.py`, in the same drive), or every Linux command. A line that runs
+  other commands from inside it (`$(…)`, `xargs`, `sh -c`) or writes a file with `>` always asks.
+  The terminal's own AI does the same for the commands that change your drive: **Allow `rm` for
+  this chat** (or `a`) runs this one and the next `rm`s without asking. A drive it works in is
   read-only unless you let it change files there. If the machine can use the internet and the chat
   has read your private data, every command asks, since a program could send that data anywhere.
   See [`runLinux`](/docs/api/apis/nomad.ai/#tools-for-the-users-own-assistant).
