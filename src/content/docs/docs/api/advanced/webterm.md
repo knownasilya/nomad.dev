@@ -148,7 +148,11 @@ linux sort -t, -k2 -n data/prices.csv > data/sorted.csv
   drive, so leave the internet off for drives you keep private.
 - Your AI can run Linux commands too: from the terminal with `?`, the AI sidebar, the @Assistant in
   a Space's chat, your phone's AI panel (on your computer's machine), and other programs on your
-  computer that use Nomad's AI tools. Each command waits for your yes with the line shown. In a
+  computer that use Nomad's AI tools. A line that only reads (`ls`, `cat`, `grep`, `find`, `wc`,
+  `git status`, `git log`, `git diff` and the like, with no `>` into a file) runs at once, with the
+  drive read-only: it can't change anything or reach the internet. Any other command waits for
+  your yes with the line shown, unless the AI sidebar or phone chat is in
+  [auto mode](/docs/api/apis/nomad.ai/#auto-mode) and the machine has no internet. In a
   sidebar or phone chat the prompt also offers to allow commands like this one for the rest of the
   chat (the same programs, and the subcommand or script where there is one: `git status`,
   `npm run build`, `python3 gen.py`, in the same drive), or every Linux command. A line that runs
