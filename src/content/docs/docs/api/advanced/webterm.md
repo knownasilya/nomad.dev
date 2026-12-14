@@ -196,6 +196,38 @@ bigger size. The graphs empty when the machine stops.
 
 ![Settings → Experimental in light and dark: the Linux machine's Usage graphs, processors busy then idle over the last 3 minutes, memory climbing to a 714 MB peak of 1.9 GB, and the disk 11% full](/docs/webterm/linux-usage.webp)
 
+### Docker and Compose
+
+`docker` and `docker compose` work in the Linux machine, with no Docker daemon. They are
+[unoci](https://github.com/taeold/unoci): each container runs as its own small Linux VM beside the
+machine, on your computer.
+
+```bash
+linux docker compose up -d
+linux docker compose ps
+linux wget -qO- http://host.docker.internal:8080
+linux docker compose logs web
+linux docker compose down
+```
+
+- Put a `compose.yaml` (or `docker-compose.yml`) in your drive and run `docker compose` from its
+  folder or any folder under it.
+- Containers see a **copy** of the project folder, made when you run a `docker` command. A bind
+  mount such as `./site:/usr/share/nginx/html` shows your files as they were at the last `docker`
+  command: run one (`docker compose ps` is enough) to bring it up to date. A folder over 200 MB, or
+  `/` and system folders, can't be used.
+- A port a container publishes (`8080:80`) is open on your computer at `localhost:8080`, and inside
+  the machine at `host.docker.internal:8080`.
+- Pulling an image needs **Let it use the internet**, and so does a container that reaches out.
+  Like the machine, containers reach public sites only. Images must be built for linux/arm64 (most
+  official images are).
+- `docker run`, `exec`, `logs`, `ps`, `images`, `pull`, `stop`, `rm` and `cp` work. `docker build`,
+  `push` and `login` don't yet.
+- Containers keep running after the command, as `up -d` means. `docker compose down` stops them,
+  and so do **Stop containers** in **Settings → Experimental**, turning the machine off, and quitting
+  Nomad. Their images count toward the machine's disk use there.
+- Your AI can run `docker` like any other Linux command, and asks first.
+
 ## Environment variables
 
 Webterm supports environment variables in its command invocations. These are words prefixed by a '$' dollar sign.

@@ -99,6 +99,10 @@ It can see only the drive you are in, and has no internet until you allow it. It
 full-screen programs (`vim`, `top`) yet, and heavy computing is much slower than on the computer
 itself. See [Linux commands](/docs/api/advanced/webterm/#linux-commands-experimental).
 
+`linux docker compose up -d` starts a drive's `compose.yaml`, with no Docker daemon: each container
+is its own small VM beside the machine ([unoci](https://github.com/taeold/unoci)), and the machine
+reaches its ports at `host.docker.internal`. See [Docker and Compose](/docs/api/advanced/webterm/#docker-and-compose).
+
 ### A workshop for your AI
 
 Your own AI can use the same tools, always with you in the loop:
