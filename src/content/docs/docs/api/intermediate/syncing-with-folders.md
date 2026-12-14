@@ -14,7 +14,7 @@ When you create a new hyperdrive, you can select a folder to sync by pressing th
 
 ## Setup: existing drive
 
-To add folder-sync to an existing drive, click the site-info button and then select "Sync with local folder" under the tools.
+To add folder-sync to an existing drive, click the site-info button, then the More button (…) at its top right, and select "Sync with local folder".
 
 <img className="centered" src="/img/folder-sync-from-tools.png" />
 
