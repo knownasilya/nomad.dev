@@ -13,7 +13,7 @@ You may want to fork a drive when you want
 
 ## Creating forks
 
-To fork a hyperdrive, click on the Site Info button on the left side of the address bar. Then click "Tools" and then "Fork Drive."
+To fork a hyperdrive, click on the Site Info button on the left side of the address bar. Then click the More button (…) at its top right and pick "Fork drive."
 
 <img className="centered" src="/img/fork-drive.png" />
 
@@ -31,7 +31,7 @@ When visiting a fork, you will see the fork label in the Site Info button of the
 
 <img className="centered" src="/img/fork-site-info.png" />
 
-To view all forks of a site, click on the Site Info button and click on the "Forks" submenu.
+To view all forks of a site, click on the Site Info button and open its "Forks" tab.
 
 <img className="centered" src="/img/site-info-forks.png" />
 
