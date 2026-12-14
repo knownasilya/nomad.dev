@@ -216,8 +216,10 @@ linux docker compose down
   mount such as `./site:/usr/share/nginx/html` shows your files as they were at the last `docker`
   command: run one (`docker compose ps` is enough) to bring it up to date. A folder over 200 MB, or
   `/` and system folders, can't be used.
-- A port a container publishes (`8080:80`) is open on your computer at `localhost:8080`, and inside
-  the machine at `host.docker.internal:8080`.
+- A port a container publishes never takes one of your computer's own ports, so it can't get in the
+  way of a server you run yourself. `8080:80` is `host.docker.internal:8080` inside the machine, and
+  a free port on your computer (only reachable from it), shown in `docker ps` and listed with a link
+  in **Settings → Experimental**.
 - Pulling an image needs **Let it use the internet**, and so does a container that reaches out.
   Like the machine, containers reach public sites only. Images must be built for linux/arm64 (most
   official images are).

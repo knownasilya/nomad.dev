@@ -101,7 +101,7 @@ itself. See [Linux commands](/docs/api/advanced/webterm/#linux-commands-experime
 
 `linux docker compose up -d` starts a drive's `compose.yaml`, with no Docker daemon: each container
 is its own small VM beside the machine ([unoci](https://github.com/taeold/unoci)), and the machine
-reaches its ports at `host.docker.internal`. See [Docker and Compose](/docs/api/advanced/webterm/#docker-and-compose).
+reaches its ports at `host.docker.internal`, without taking any of your computer's own ports. See [Docker and Compose](/docs/api/advanced/webterm/#docker-and-compose).
 
 ### A workshop for your AI
 
