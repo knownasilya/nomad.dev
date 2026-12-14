@@ -3,6 +3,7 @@ title: News
 description: Developer news for Nomad Browser.
 ---
 
+- [Nomad 1.72: your AI tidies your Assets](/posts/whats-new-in-1-72/) (December 14, 2026)
 - [Nomad 1.71: your AI reads your Assets](/posts/whats-new-in-1-71/) (December 14, 2026)
 - [Nomad 1.70: saved passwords, and who edits each app](/posts/whats-new-in-1-70/) (December 14, 2026)
 - [Nomad 1.69: Auto mode for your AI assistant](/posts/whats-new-in-1-69/) (December 12, 2026)
