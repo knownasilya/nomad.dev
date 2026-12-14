@@ -3,6 +3,7 @@ title: News
 description: Developer news for Nomad Browser.
 ---
 
+- [Nomad 1.70: saved passwords, and who edits each app](/posts/whats-new-in-1-70/) (December 14, 2026)
 - [Nomad 1.69: Auto mode for your AI assistant](/posts/whats-new-in-1-69/) (December 12, 2026)
 - [Nomad 1.68: Family only drives](/posts/whats-new-in-1-68/) (December 12, 2026)
 - [Nomad 1.67: 3D models, and WebAssembly everywhere](/posts/whats-new-in-1-67/) (December 11, 2026)
