@@ -54,6 +54,8 @@ var posts = await drive.query('/posts/')
 * **writeFile(path, data\[, opts\])** — Alias of `put`.
 * **del(path\[, opts\])** / **unlink(path\[, opts\])** — Delete a file.
 * **mkdir(path\[, opts\])** / **rmdir(path\[, opts\])** — Create / remove a directory.
+* **updateMetadata(path, metadata\[, opts\])** / **deleteMetadata(path, keys\[, opts\])** — Set or remove a file's custom metadata (string keys and values). Only drives made before every drive became multi-writer (old Hyperdrives) keep it; on other drives these do nothing. On the scoped handle only.
+* **symlink(target, linkname\[, opts\])** — Make `linkname` a link to `target`. Old Hyperdrives only, like metadata; a no-op elsewhere. On the scoped handle only.
 * **copy(src, dst\[, opts\])** / **rename(src, dst\[, opts\])** — Works within and across drives.
 
 ```javascript
@@ -89,6 +91,7 @@ These are top-level `nomad.fs` methods. `createDrive`/`createCollaborativeDrive`
 * **nomad.fs.forkDrive(url\[, opts\])** — Fork an existing drive into a new one.
 * **nomad.fs.configure(url, settings\[, opts\])** — Update the drive manifest (`title`, `description`, `type`, `thumb`, `links`) and/or `collaborative` (see below). Also on the scoped handle as `drive.configure(settings)`.
 * **nomad.fs.isCollaborativeDrive(url)** — Boolean.
+* **nomad.fs.loadDrive(url)** — Open a drive this device hasn't loaded yet, so it starts syncing. Resolves `true`.
 
 ```javascript
 // Every new drive is a multi-writer-capable Autobase, but "collaborative" is a policy flag.
@@ -153,7 +156,7 @@ await drive.publishDraft({ paths: ['/posts/2026-07-04-hi/'] })             // th
 
 ### Import / export
 
-* **importFromFilesystem(opts)** / **exportToFilesystem(opts)** / **exportToDrive(opts)** — Bulk copy between a drive and the local filesystem (or another drive).
+* **importFromFilesystem(opts)** / **exportToFilesystem(opts)** / **exportToDrive(opts)** — Bulk copy between a drive and the local filesystem (or another drive). Only `nomad://` pages may call them. `opts`: `{ src, dst, ignore? }`, plus `overwriteExisting` for `exportToFilesystem`.
 
 ## Notes
 

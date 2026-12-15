@@ -37,3 +37,13 @@ Unregisters a Webterm page command.
 ```javascript
 nomad.terminal.unregisterCommand('alert')
 ```
+
+### nomad.terminal.getCommands()
+
+The commands this page registered, as copies (`{ name, help, usage, options, handle }`).
+
+* Returns **Array&lt;Object&gt;**.
+
+```javascript
+nomad.terminal.getCommands().map(c => c.name) // ['alert']
+```
