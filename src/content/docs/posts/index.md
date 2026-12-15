@@ -3,6 +3,7 @@ title: News
 description: Developer news for Nomad Browser.
 ---
 
+- [Nomad 1.74: preview your site beside the VS Code editor](/posts/whats-new-in-1-74/) (December 15, 2026)
 - [Nomad 1.73: widgets from your drives, and a VS Code editor](/posts/whats-new-in-1-73/) (December 15, 2026)
 - [Nomad 1.72: your AI tidies your Assets](/posts/whats-new-in-1-72/) (December 14, 2026)
 - [Nomad 1.71: your AI reads your Assets](/posts/whats-new-in-1-71/) (December 14, 2026)
