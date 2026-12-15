@@ -15,6 +15,8 @@ One runtime is active at a time. Claude and Cursor are detected when those apps 
 - `ai_default_model` — model for the active runtime
 - `nomad.ai.listRuntimes()` — `{ active, model, runtimes }`, where each runtime is `{ id, name, kind, detected, available, baseUrl, hasToken }` and `kind` is `"openai"`, `"claude"`, or `"cursor"`
 - `nomad.ai.listModels()` — `{ models, current, labels }` for the active runtime. `labels` maps a model to a readable name when the runtime gives one: the Claude CLI reports names such as "Opus 5.5". It is empty for other runtimes.
+- `nomad.ai.modelInfo(model)` — `{ reasoning, vision, probed }`: whether the model thinks before it answers and whether it can see pictures. `vision` is reliable for Ollama only (`/api/show`); `probed` says whether the runtime was asked.
+- `nomad.ai.testConnection(baseUrl)` — `{ ok, models }` when an OpenAI-style server at `baseUrl` answers (`{ ok: false, error }` when not). Pass `'claude'` or `'cursor'` to check those CLIs instead.
 
 The AI page also lists the AI sidebar's past chats (search, rename, delete, or reopen one in the sidebar) and what the user's assistant remembers about them. Those memories go only to the user's own assistant: the AI sidebar, the phone's AI panel and AI Jobs. A page's `nomad.ai.chat()` never sees them.
 
