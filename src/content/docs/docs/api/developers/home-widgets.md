@@ -92,6 +92,15 @@ page of the drive. It sees nothing of the home page around it.
 - A link with `target="_blank"` opens in a new tab. A link with `target="_top"` opens in the home
   page's tab when it is clicked.
 
+### On the phone
+
+Nomad on Android shows the same widget cards on its home tab, under the drive's name, live, polled or
+static as you set them. There the widget is a plain page from your drive: it has **no `nomad.*` API**,
+so read your files with `fetch('/posts.json')`, which works on both. A tapped link opens in a new tab.
+Cards are added and removed from the home page on a computer.
+
+![Three widgets of a garden club drive on the phone's home tab](/docs/home-widgets/phone-home.webp)
+
 ### Asking for another height
 
 A widget whose content changes size can ask for a height between 80 and 600 pixels:
@@ -141,3 +150,12 @@ parent.postMessage({ nomadWidget: { height: document.documentElement.scrollHeigh
 
 With `"refresh": "live"`, a new post written to `/posts.json`, here or by another writer of the
 drive, shows on everyone's card a few seconds later.
+
+## Seeing where your widgets are
+
+My Library's Drives page, on the computer and the phone, marks a drive that lists widgets
+("3 widgets") and says which home pages show one ("On Personal’s home"). Hold or hover the chip for
+the widgets' names.
+
+![My Library on the phone: a drive with 3 widgets, on 2 home pages](/docs/home-widgets/phone-library.webp)
+
