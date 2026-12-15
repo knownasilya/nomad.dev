@@ -16,6 +16,25 @@ in that Space's library.
 
 ![The Add a widget from a drive picker lists the drive's three widgets with their descriptions and how each stays fresh](/docs/home-widgets/picker-light.webp)
 
+## Widget or another kind of card?
+
+A widget is one of four kinds of card on the home page. They differ in where the content comes from
+and what keeps it current:
+
+| Card | Made by | Shows | Stays current by | Best for |
+| --- | --- | --- | --- | --- |
+| **Pinned card** | the AI assistant (Pin to Home, or asking it) | what the assistant drew | nothing: it stays as drawn until you ask again | a reading list, links, a summary you just got |
+| **Live card** | the AI assistant, with a `Query` in the card | your own calendar, Jobs, Notes or a file in your drive | the page reading them again, no AI run; each person sees their own | "my next events", "my open chores" |
+| **Job card** | an AI Job with the home page grant (`setJobCard`) | what the Job made on its last run | the Job running on its schedule on one computer, a model run each time | a morning briefing, a price to watch, news on a topic |
+| **Drive widget** | a drive's own page (this page) | that drive's data, in the drive's own HTML, CSS and script | the drive: live, polled or static, no AI run | a blog's newest posts, a club's rota, a scoreboard a group keeps |
+
+Pick a widget when the data already lives in a drive, when you want your own look and interaction,
+or when other people should get the same card: anyone who has the drive can add its widget to their
+own home page. Widgets are also the only cards the phone's home tab shows for now. A widget reads only
+its own drive, never the person's private things, so for "my calendar" or "my Notes" use a live card,
+and for anything that needs reading the web or summing up, a Job card. The assistant knows all four
+and can write a widget into a drive for you; you add it to the page yourself.
+
 ## Declaring widgets
 
 ```json
