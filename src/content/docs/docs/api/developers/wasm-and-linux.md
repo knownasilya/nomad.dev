@@ -103,6 +103,10 @@ itself. See [Linux commands](/docs/api/advanced/webterm/#linux-commands-experime
 is its own small VM beside the machine ([unoci](https://github.com/taeold/unoci)), and the machine
 reaches its ports at `host.docker.internal`, without taking any of your computer's own ports. See [Docker and Compose](/docs/api/advanced/webterm/#docker-and-compose).
 
+You can keep [several machines](/docs/api/advanced/webterm/#several-machines), each with its own
+disk, size and internet switch: `linux @build make` runs a line on `build`, and each Space can pick
+which one its terminal and AI use.
+
 ### A workshop for your AI
 
 Your own AI can use the same tools, always with you in the loop:
@@ -133,8 +137,8 @@ already try by hand.
   which is there on desktop.
 - **A drive that carries its own toolchain.** A drive with its compilers and scripts in it, so
   opening it on any Nomad gives a working setup, like a dev container without Docker. Today the
-  Linux machine keeps installed packages in the machine, not in the drive, and there is one machine
-  per computer.
+  Linux machine keeps installed packages in the machine, not in the drive, though you can now keep
+  [a machine per kind of work](/docs/api/advanced/webterm/#several-machines) and give each Space its own.
 - **The AI builds and tests a drive app by itself.** It can already run commands one by one after
   your yes. A full loop (write code, build, run the tests, fix, publish) would need longer-running
   work and a way to review the whole change at once.

@@ -229,6 +229,36 @@ linux docker compose down
   and so do **Stop containers** in **Settings → Experimental**, turning the machine off, and quitting
   Nomad. Their images count toward the machine's disk use there.
 - Your AI can run `docker` like any other Linux command, and asks first.
+- Each machine has its own containers, images and ports (see below).
+
+### Several machines
+
+You can have up to eight Linux machines, each with its own name, disk, size and internet switch.
+What you install in one stays in that one, so a `build` machine with compilers and a `sandbox`
+with no internet don't get in each other's way. The first one is called `main`.
+
+- **New machine** in **Settings → Experimental** makes one: a name (one word: letters, digits, `-`
+  and `_`), its memory, processors, disk and whether it may use the internet. Open a machine there
+  to change its size or internet, see its usage and ports, **Rename** it, **Make default**,
+  **Reset** it or **Delete** it (with everything installed in it). `main` can be reset but not
+  deleted.
+- `linux` runs on the default machine. `linux @build make` runs that one line on `build`, and
+  `linux @build` alone switches the terminal to `build` until you close it. `linux` alone lists the
+  machines.
+- Each Space can pick its own: **My Library → Space** has a **Linux machine** card. The terminal and
+  your AI in that Space use it when they don't name another. So the order is: the machine a line
+  names, then the Space's, then the default.
+- Your AI sees the machines and can name one (`runLinux` and `growLinuxMachine` take `machine`).
+  When there is more than one, every prompt says which machine it would use, and "commands like
+  this" holds for that machine only. The AI can't make, rename or delete machines.
+- Running machines share half of your computer's memory. When one starts and there isn't room,
+  Nomad stops the machines that have been idle longest; if the others are busy, it says which.
+
+![Settings → Experimental in light and dark: three Linux machines, main (the default), build (running, two containers, with its size, usage graphs and port) and sandbox, each with its own size and internet](/docs/webterm/linux-machines.webp)
+
+![The New machine form in light and dark: the name build, 2 GB of memory, 4 processors, a 16 GB disk and the internet on](/docs/webterm/linux-new-machine.webp)
+
+![My Library → Space in light and dark: the Linux machine card, set to build for this Space, with a link to the machines in Settings](/docs/webterm/linux-space-machine.webp)
 
 ## Environment variables
 
