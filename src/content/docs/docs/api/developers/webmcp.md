@@ -37,8 +37,27 @@ await document.modelContext.registerTool(
 registration.abort();
 ```
 
-`navigator.modelContext` is a deprecated alias for the same object. Listen for `toolchange` on
-`document.modelContext` if you register tools dynamically.
+Nomad follows the current WebMCP draft, which has the context on `document.modelContext`. Pages
+written for the earlier drafts, which used `navigator.modelContext`, keep working: in Nomad it is
+the same object, with no console warning. New code should use `document.modelContext`. Listen for
+`toolchange` on it if you register tools dynamically.
+
+`execute` gets the arguments as an object. If it throws, the assistant sees your error message.
+
+### Tools from forms
+
+A form with `toolname` and `tooldescription` attributes is a tool too. Its fields make the input
+schema and the assistant fills them in. Without `toolautosubmit` the call then waits for the user to
+send the form (for up to 30 seconds); with it, the assistant sends the form itself. In your `submit`
+handler, `event.agentInvoked` is true for the assistant's send, and `event.respondWith(promise)` sets
+what the assistant gets back.
+
+```html
+<form toolname="add_todo" tooldescription="Add an item to the user's todo list" toolautosubmit>
+  <input name="text" required />
+  <button>Add</button>
+</form>
+```
 
 ### Return value
 
@@ -91,8 +110,8 @@ WebMCP also has a diagnostic surface on both sides of the bridge.
 
 ```js
 window.__nomadWebmcp.status        // what the injector found in this page
-                                   //   { hasCore, hasTesting, coreGetTools, secureContext,
-                                   //     originAgentCluster, polyfillGlobal, … }
+                                   //   { hasCore, coreGetTools, coreExecuteTool,
+                                   //     navigatorFallback, secureContext, polyfillGlobal, … }
 await window.__nomadWebmcp.tools()             // the tools the bridge currently sees
 await window.__nomadWebmcp.call('add_item', { text: 'x' })   // run one directly, no model
 ```
@@ -124,7 +143,8 @@ picked up), `webmcpTools permission` (the per-origin decision), `invokePageTool`
 
 | Symptom | Cause |
 |---|---|
-| `registerTool` throws `SecurityError` | page is not origin-keyed (`originAgentCluster` false) — Nomad shims this for `hyper://`; on other origins serve `Origin-Agent-Cluster: ?1` |
+| `registerTool` throws `TypeError` | the tool is missing `name`, `description` or `execute`, or `inputSchema` is not an object |
+| `registerTool` throws `InvalidStateError` | a tool with that name is already registered on the page; abort its signal first |
 | `status.hasCore` false | the polyfill did not install — check the page is a secure context and the main frame |
 | `publishTools … tools=[]` but the page called `registerTool` | the call threw (see the page console) or `toolchange` did not fire |
 | `resolvePageTools skipped` in the log | the chat passed a `driveUrl`, or ran over the AI Bridge — page tools work only on the device that shows the page |
