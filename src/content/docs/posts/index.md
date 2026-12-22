@@ -3,6 +3,7 @@ title: News
 description: Developer news for Nomad Browser.
 ---
 
+- [Nomad 1.79: your AI suggests Jobs, and a sidebar with six views](/posts/whats-new-in-1-79/) (December 22, 2026)
 - [Nomad 1.77: several Linux machines](/posts/whats-new-in-1-77/) (December 16, 2026)
 - [Nomad 1.76: your AI builds drive widgets](/posts/whats-new-in-1-76/) (December 15, 2026)
 - [Nomad 1.75: Nomad's types in the VS Code editor](/posts/whats-new-in-1-75/) (December 15, 2026)
