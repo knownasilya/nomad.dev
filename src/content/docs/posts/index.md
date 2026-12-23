@@ -3,6 +3,7 @@ title: News
 description: Developer news for Nomad Browser.
 ---
 
+- [Nomad 1.82: Force Close Tab](/posts/whats-new-in-1-82/) (December 23, 2026)
 - [Nomad 1.81: move a tab to another Space](/posts/whats-new-in-1-81/) (December 22, 2026)
 - [Nomad 1.80: move to a new computer](/posts/whats-new-in-1-80/) (December 22, 2026)
 - [Nomad 1.79: your AI suggests Jobs, and a sidebar with six views](/posts/whats-new-in-1-79/) (December 22, 2026)
