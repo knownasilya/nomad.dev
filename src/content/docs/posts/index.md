@@ -3,6 +3,7 @@ title: News
 description: Developer news for Nomad Browser.
 ---
 
+- [Nomad 1.84: Stop stops downloads](/posts/whats-new-in-1-84/) (December 24, 2026)
 - [Nomad 1.83: undo a closed tab](/posts/whats-new-in-1-83/) (December 23, 2026)
 - [Nomad 1.82: Force Close Tab](/posts/whats-new-in-1-82/) (December 23, 2026)
 - [Nomad 1.81: move a tab to another Space](/posts/whats-new-in-1-81/) (December 22, 2026)
