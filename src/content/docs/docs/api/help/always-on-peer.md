@@ -18,8 +18,9 @@ Assets, calendar and notes at any hour.
   isn't encrypted. Treat the machine like one of your devices, and turn on disk encryption there.
 - **It can't change anything.** It isn't a writer of your Vault or of any drive. It can't edit a
   note, publish a drive, add a device or act as you.
-- **It never holds your secrets.** API keys stay on the computer that saved them, and AI settings
-  and local databases aren't in the Vault, so a Peer never sees them.
+- **It never reads your secrets.** Saved passwords, passkeys and API keys reach it only
+  [sealed](/docs/api/help/sync-passwords-between-computers/), with a key it doesn't have, and AI
+  settings and local databases aren't in the Vault, so a Peer never sees them.
 - **Removing it** tells it to stop and delete its copies. A Peer that has been stolen keeps
   whatever it had already copied.
 
