@@ -4,7 +4,7 @@ description: Saved passwords, passkeys and the AI's secrets sync between your ow
 ---
 
 Saved passwords, passkeys and the AI's secrets now follow you to every computer you've linked to
-your Vault. Save a password on your laptop and it's ready to fill on your desktop a few seconds
+your Vault, and your passwords are on your phone too. Save a password on your laptop and it's ready to fill on your desktop a few seconds
 later. Delete one, or tell Nomad never to save for a site, and the other computers do the same.
 
 ![My Library → Passwords with the switch Sync passwords, passkeys and secrets with my other computers turned on](/docs/sealed-sync/passwords.webp)
@@ -23,16 +23,32 @@ Your Vault isn't encrypted, so these never go into it as they are. Each one is *
 that only your computers hold, each locked in its own keychain:
 
 - **Your computers** open them and keep them in their keychain, as before.
-- **Your phone and always-on Peers** carry only the sealed copies. They can't open them.
+- **Your phone** can open your passwords (below), and keeps them sealed with a key in its own
+  keystore. It can't open passkeys or secrets.
+- **Always-on Peers** carry only the sealed copies. They can't open them.
 - **Websites, the AI, Jobs and other programs** still can't read a password, passkey or secret.
   Nothing about that changes.
 - **The sealed copies** don't show which sites, usernames or secret names they hold.
 
-## Removing a computer
+## On your phone
 
-When you remove a computer in **Settings → Devices**, your other computers make a new key and seal
-everything again, so the removed computer gets nothing new. What it already had stays on it, so if
-the computer was lost or stolen, change the passwords that matter. Its switch says it was removed.
+Your saved passwords are on your phone too, in **My Library → More → Passwords**. Tap one to copy
+the password or username, show it, or delete it from all your devices. Showing or copying a
+password asks for your phone's lock first, the same way you unlock the phone.
+
+![The phone's Passwords screen with Keep my passwords on this phone turned on and four saved passwords](/docs/sealed-sync/phone-passwords.webp)
+
+The phone keeps them sealed with a key in Android's keystore. To take them off the phone, turn off
+**Keep my passwords on this phone**: the copy there is deleted, and your computers make a new key.
+Unlinking the phone deletes it too. New passwords are still saved on your computers, and the phone
+can't fill them in web pages yet.
+
+## Removing a device
+
+When you remove a computer or phone in **Settings → Devices**, your other computers make a new key
+and seal everything again, so the removed device gets nothing new. What it already had stays on it,
+so if it was lost or stolen, change the passwords that matter. A removed computer's switch says it
+was removed.
 
 ## When two computers change the same thing
 
@@ -41,5 +57,6 @@ moment, both end up with the same one.
 
 ## Not yet
 
-- **The phone.** It will join later, with its own key.
+- **Passkeys and secrets on the phone.** They stay on your computers.
+- **Saving and filling passwords on the phone.**
 - **Shared Spaces.** Passwords never go to the people you share a Space with.
