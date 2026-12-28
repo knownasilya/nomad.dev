@@ -23,8 +23,8 @@ Your Vault isn't encrypted, so these never go into it as they are. Each one is *
 that only your computers hold, each locked in its own keychain:
 
 - **Your computers** open them and keep them in their keychain, as before.
-- **Your phone** can open your passwords (below), and keeps them sealed with a key in its own
-  keystore. It can't open passkeys or secrets.
+- **Your phone** holds the same key and keeps your passwords (below), sealed with a key in its own
+  keystore. It doesn't keep your passkeys or secrets.
 - **Always-on Peers** carry only the sealed copies. They can't open them.
 - **Websites, the AI, Jobs and other programs** still can't read a password, passkey or secret.
   Nothing about that changes.
@@ -39,8 +39,9 @@ password asks for your phone's lock first, the same way you unlock the phone.
 ![The phone's Passwords screen with Keep my passwords on this phone turned on and four saved passwords](/docs/sealed-sync/phone-passwords.webp)
 
 The phone keeps them sealed with a key in Android's keystore. To take them off the phone, turn off
-**Keep my passwords on this phone**: the copy there is deleted, and your computers make a new key.
-Unlinking the phone deletes it too. New passwords are still saved on your computers, and the phone
+**Keep my passwords on this phone**: the copy there and its key are deleted, and your computers stop
+sending it anything. Unlinking the phone deletes it too. If the phone is lost, remove it in
+**Settings → Devices** instead, so your computers make a new key. New passwords are still saved on your computers, and the phone
 can't fill them in web pages yet.
 
 ## Removing a device
