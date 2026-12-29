@@ -84,7 +84,7 @@ The explorer sidebar and drive view use this image to represent the drive. If om
 { "indexable": true, "topics": ["gardening"], "keywords": ["raised beds", "compost"] }
 ```
 
-**widgets** Array. Small pages from this drive that people can add to their Nomad home page as cards, each kept `live`, `polled` on a schedule, or `static` (refreshed by hand). See [Widgets for the home page](/docs/api/developers/home-widgets/).
+**widgets** Array. Small pages from this drive that people can add to their Nomad home page as cards, each kept `live`, `polled` on a schedule, or `static` (refreshed by hand). People can also pin one to their sidebar. See [Widgets for the home page](/docs/api/developers/home-widgets/).
 
 ```json
 {

@@ -79,6 +79,7 @@ Each widget has these fields:
 | **height** | | The card's height in pixels, 80 to 600. Defaults to 200. |
 | **wide** | | `true` to span the whole board, like a wide card. |
 | **reload** | | For `"live"`: `false` if your page watches the drive itself and should not be loaded again. |
+| **sidebar** | | Where it goes when someone pins it to their sidebar: `{ "src": "/widgets/latest-narrow.html", "height": 180 }`, both optional. `height` is 80 to 320. See [In the sidebar](#in-the-sidebar). |
 
 A drive can list up to 12 widgets. Anything that isn't a valid widget is left out of the list.
 
@@ -119,6 +120,28 @@ so read your files with `fetch('/posts.json')`, which works on both. A tapped li
 Cards are added and removed from the home page on a computer.
 
 ![Three widgets of a garden club drive on the phone's home tab](/docs/home-widgets/phone-home.webp)
+
+### In the sidebar
+
+On a computer, people can also pin a widget to the sidebar, under their pinned tabs: with the pin
+button beside it in the drive's site info panel, or **Pin to Sidebar** in a home page card's menu. A
+Space's sidebar holds up to six, shared like its pinned tabs, and each can be folded to just its title.
+There the widget is about 200 pixels wide and at most 320 tall, with the same rules as on the home
+page: the same frame, the same live, polled or static loading, and the same height ask (capped at
+320). If your page doesn't fit that narrow, give the sidebar its own page or height with `sidebar` in
+the widget's entry:
+
+```json
+{
+  "id": "latest",
+  "title": "Latest posts",
+  "src": "/widgets/latest.html",
+  "refresh": "live",
+  "sidebar": { "src": "/widgets/latest-narrow.html", "height": 180 }
+}
+```
+
+![The sidebar with two pinned widgets of the garden club drive under the pinned tabs: Weather station and Latest posts](/docs/home-widgets/sidebar-light.webp)
 
 ### Asking for another height
 
