@@ -7,7 +7,7 @@ description: Talk to the AI instead of typing, see downloads without leaving the
 title: "Nomad 1.85: Dictation and passwords everywhere"
 ---
 
-Everything below is in [Nomad 1.85](https://github.com/knownasilya/nomad/releases/tag/v1.85.0). Your app updates itself, or you can download it from the release page.
+Everything below is in [Nomad 1.85.1](https://github.com/knownasilya/nomad/releases/tag/v1.85.1). Your app updates itself, or you can download it from the release page.
 
 ## Dictation for the AI
 
