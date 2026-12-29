@@ -39,9 +39,11 @@ The new computer then:
 
 ## 3. Hand over what stays on a computer
 
-Saved passwords, passkeys, the AI's secrets, site permissions and settings never sync through your
-Vault. They stay on the computer that saved them, in its keychain. To bring them along, open
-**Settings → Devices** on the old computer and choose **Hand over**.
+Site permissions and settings never sync through your Vault. They stay on the computer that saved
+them. Saved passwords, passkeys and the AI's secrets already
+[sync between your computers](/docs/api/help/sync-passwords-between-computers/), sealed, once the
+new one is linked, and the hand over brings them too if that sync is off. To bring it all along,
+open **Settings → Devices** on the old computer and choose **Hand over**.
 
 ![The old computer's Settings → Devices: New Desktop is taking over from this computer, with a Hand over button](/docs/move-computer/old-computer.webp)
 
