@@ -23,8 +23,8 @@ Your Vault isn't encrypted, so these never go into it as they are. Each one is *
 that only your computers hold, each locked in its own keychain:
 
 - **Your computers** open them and keep them in their keychain, as before.
-- **Your phone** holds the same key and keeps your passwords (below), sealed with a key in its own
-  keystore. It doesn't keep your passkeys or secrets.
+- **Your phone** gets a key for passwords only and keeps them (below), sealed with a key in its own
+  keystore. It can't open your passkeys or secrets.
 - **Always-on Peers** carry only the sealed copies. They can't open them.
 - **Websites, the AI, Jobs and other programs** still can't read a password, passkey or secret.
   Nothing about that changes.
@@ -34,7 +34,9 @@ that only your computers hold, each locked in its own keychain:
 
 Your saved passwords are on your phone too, in **My Library → More → Passwords**. Tap one to copy
 the password or username, show it, or delete it from all your devices. Showing or copying a
-password asks for your phone's lock first, the same way you unlock the phone.
+password asks for your phone's lock first, the same way you unlock the phone. A copied password is
+cleared from the clipboard after a minute, and the Passwords screen stays out of screenshots, screen
+recordings and the recent apps view.
 
 ![The phone's Passwords screen with Keep my passwords on this phone turned on and four saved passwords](/docs/sealed-sync/phone-passwords.webp)
 
