@@ -5,7 +5,8 @@ description: Saved passwords, passkeys and the AI's secrets sync between your ow
 
 Saved passwords, passkeys and the AI's secrets now follow you to every computer you've linked to
 your Vault, and your passwords are on your phone too. Save a password on your laptop and it's ready to fill on your desktop a few seconds
-later. Delete one, or tell Nomad never to save for a site, and the other computers do the same.
+later. Change one's site, username or password in **My Library → Passwords** (the pen on its
+card), delete one, or tell Nomad never to save for a site, and the other computers do the same.
 
 ![My Library → Passwords with the switch Sync passwords, passkeys and secrets with my other computers turned on](/docs/sealed-sync/passwords.webp)
 
