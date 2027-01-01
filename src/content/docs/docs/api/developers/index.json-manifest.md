@@ -94,6 +94,15 @@ The explorer sidebar and drive view use this image to represent the drive. If om
 }
 ```
 
+**app** Object. Says the drive is a game or an app, so [TV mode](/docs/api/beginner/tv-mode/) lists it on its Games and apps page.
+- **kind** String. `"game"` or `"app"`.
+- **players** Number. How many can play at once, 1 to 16. Defaults to 1.
+- **input** String. `"controller"` if it needs a game controller, `"remote"` if arrow keys and Enter are enough (the default). Read both with [`nomad.input`](/docs/api/apis/nomad.input/).
+
+```json
+{ "app": { "kind": "game", "players": 2, "input": "controller" } }
+```
+
 ## Full example
 
 ```json
