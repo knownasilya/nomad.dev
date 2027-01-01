@@ -50,7 +50,7 @@ var posts = await drive.query('/posts/')
 
 ### Writing
 
-* **put(path, data\[, opts\])** — Write a file. `data` may be a string, Buffer, or (with `encoding:'json'`) an object. Pass `{ inline: true }` to keep a small file (up to 4 KB) in the drive's view instead of a separate blob: peers see it sooner, since there's no blob to fetch. Larger inline writes are refused.
+* **put(path, data\[, opts\])** — Write a file. `data` may be a string, bytes (`Uint8Array`, `ArrayBuffer`), a `File` or `Blob`, or (with `encoding:'json'`) an object. Pass `{ inline: true }` to keep a small file (up to 4 KB) in the drive's view instead of a separate blob: peers see it sooner, since there's no blob to fetch. Larger inline writes are refused.
 * **writeFile(path, data\[, opts\])** — Alias of `put`.
 * **del(path\[, opts\])** / **unlink(path\[, opts\])** — Delete a file.
 * **mkdir(path\[, opts\])** / **rmdir(path\[, opts\])** — Create / remove a directory.
@@ -66,6 +66,22 @@ await drive.rename('/notes.txt', '/notes-2.txt')
 await drive.del('/data.json')
 await drive.writeFile('/state.json', JSON.stringify(state), { inline: true })
 ```
+
+A `File` or `Blob` can be any size. It streams into the drive, so a film doesn't have to fit in memory, and a `<video>` or `<audio>` that points at it starts at once and seeks:
+
+```html
+<input type="file" accept="video/*">
+<video controls></video>
+<script>
+  document.querySelector('input').onchange = async (e) => {
+    const file = e.target.files[0]
+    await nomad.fs.writeFile('/videos/' + file.name, file)
+    document.querySelector('video').src = '/videos/' + encodeURIComponent(file.name)
+  }
+</script>
+```
+
+The file appears in the drive once all of it is written. Nobody sees half a film.
 
 Writes require the drive to be writable — a Hyperdrive you own, or an Autobase drive you are a writer of.
 
@@ -134,8 +150,7 @@ Stage edits to a drive **privately** — synced across *your own* devices but in
 peer — until you **Publish**. Backed by your Vault (ADR-0012), so a Draft never enters the drive's
 replicated log. While Draft Mode is on, `put`/`writeFile`/`del` stage instead of going live; reads stay
 on the published view unless you pass `{ draft: true }` to preview the merge. A Draft holds any kind of
-file, text or binary, up to 8 MB each; a bigger write in Draft Mode is refused, because the Draft keeps
-its files in your Vault and a bigger one couldn't sync to your other devices.
+file, text or binary, of any size.
 
 * **beginDraft(url)** / **endDraft(url)** — Turn a drive's Draft Mode on/off. `{ on }`.
 * **draftStatus(url)** — `{ mode, changes: [{ path, op: 'put'|'del', conflict }] }`. `conflict` is true when the base moved under a staged path since it was staged.
