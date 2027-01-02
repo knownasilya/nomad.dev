@@ -20,10 +20,12 @@ or Google TV it is [an app of its own](#on-an-android-tv).
 
 Songs show the cover kept in the file, and videos a picture from the film. Nothing is looked up online.
 
-MP4, WebM and most MKV films play, and so do MPEG-TS files (`.ts`, `.mts`) and films with Dolby Digital sound. AVI and WMV
-files and DTS sound don't: TV mode says so when you open one.
+MP4, WebM, MKV, AVI, WMV and MPEG files play, with Dolby Digital and DTS sound too. An old film's picture is made again as it
+plays, which takes more of the computer than a new one does.
 
-A subtitle file (`.srt` or `.vtt`) with the same name as a film, in the same folder, can be turned on in the player.
+Press **Subtitles** in the player to turn on the ones kept inside an MKV or MP4. A subtitle file (`.srt` or `.vtt`) with the same
+name as the film, in the same folder, is listed there as well. The player in Assets has the ones inside a film too, except
+those a Blu-ray or DVD keeps as pictures, which show only in TV mode.
 
 ## Getting around
 
@@ -46,7 +48,23 @@ On a phone linked to your computer or TV, open **My Library → More → Remote*
 
 ![The phone's Remote screen, with arrows around an OK button, and its Controller screen](/docs/tv-mode/phone-remote.webp)
 
+**Speak**, on the Remote part, does what you say in TV mode: see [Speaking to it](#speaking-to-it). The phone shakes a little as you
+press a button, and when a game tells it to. The phone icon at the top turns that off.
+
 It works any page that is open in Nomad there, too. To turn it off, open **Settings → Devices** on the computer.
+
+### Friends' phones as controllers
+
+A guest doesn't need Nomad to play. In **Games and apps**, press **Invite players**, and have them scan the code with their phone's
+camera. A game controller opens in their browser. Up to eight can join.
+
+![TV mode's Invite players panel with a QR code, and the controller it opens on a phone](/docs/tv-mode/invite-players.webp)
+
+- Their phone has to be on the same Wi-Fi as the computer or TV. If your computer asks whether Nomad may accept connections, allow
+  it. A guest network often keeps phones apart from everything else, and then it can't work.
+- They can press buttons in a game and nothing else. TV mode, websites and Nomad's own questions don't hear them.
+- It ends when you press **Stop inviting**, when Nomad closes, or ten minutes after the last phone leaves.
+- On an iPhone it works without vibration, which Safari doesn't have.
 
 ## Speaking to it
 
@@ -56,6 +74,8 @@ a word. While something plays, "Pause the film", "Skip two minutes" and "Next" w
 Say something looser, such as "something short for the kids", and choose **Ask your AI**. The AI you set up in Nomad picks from what is
 in the Space. It gets the names, lengths and folders shown on the cards, never the files, and only when you press the button. If
 your AI runs in the cloud, that list goes there.
+
+You can speak into your phone instead: open **Remote** on it and press **Speak**. The phone turns what you say into words by itself.
 
 The first time, Nomad asks to download speech recognition (about 35 MB). It runs on your computer, so what you say stays there.
 
@@ -92,7 +112,10 @@ Your films, music, books, Notes and games show up after a moment. Files come fro
 A few things are different on a TV:
 
 - It reads aloud with the TV's own voice, so there is nothing to download.
-- There is no microphone or Ask your AI yet. Type a search with your phone instead.
+- The microphone button uses the TV's own speech service, which on most TVs is Google's and may send what you say to it. Your
+  phone's **Speak** doesn't.
+- **Ask your AI** asks the AI on one of your computers. On that computer, open **AI → Setup**,
+  tick **Share this device's AI with my other devices**, and keep it running.
 - Anyone who can use the TV can open everything in your Spaces. To take a TV off, open **Settings → Devices** on your
   computer and remove it.
 
