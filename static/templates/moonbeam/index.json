@@ -1,0 +1,6 @@
+{
+  "title": "Moonbeam",
+  "type": "nomad.dev/moonbeam",
+  "fallback": "/index.html",
+  "app": { "kind": "game", "cover": "/cover.svg", "players": 2, "input": "remote" }
+}

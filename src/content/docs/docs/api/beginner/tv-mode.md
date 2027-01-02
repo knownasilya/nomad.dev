@@ -13,7 +13,8 @@ desktop app: open the main menu and choose **TV Mode**, or go to `nomad://tv`. P
 - **Movies and videos**, **Music** and **Reading** come from the Space's Assets and your Notes. Add a file to Assets and it
   appears here.
 - **Games and apps** are the drives in the Space's library. A drive can say it is a game in its
-  [`index.json`](/docs/api/developers/index.json-manifest/).
+  [`index.json`](/docs/api/developers/index.json-manifest/). Under **Add a game** are [Chess](/docs/templates/chess/),
+  [Magpies](/docs/templates/magpies/) and [Moonbeam](/docs/templates/moonbeam/).
 - **Continue** has what you started. Your place is saved as you go, and only you see it, even in a shared Space.
 
 A subtitle file (`.srt` or `.vtt`) with the same name as a film, in the same folder, can be turned on in the player.

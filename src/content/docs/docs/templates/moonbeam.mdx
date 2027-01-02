@@ -1,0 +1,70 @@
+---
+title: Moonbeam
+description: A quiet puzzle about turning mirrors to light a garden, for one or two players.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components'
+import ReadCode from '~/components/ReadCode.astro'
+import CreateDrive from '~/components/CreateDrive.astro'
+
+
+<CreateDrive
+  root="/templates/moonbeam"
+  title="Moonbeam"
+  files={[
+    '/index.html',
+    '/index.json',
+    '/app.js',
+    '/game.js',
+    '/style.css',
+    '/cover.svg'
+  ]}
+/>
+
+Turn the mirrors until the moonlight reaches every flower. There is no clock, and there is always another garden.
+
+- Move between mirrors with the arrow keys, a remote or a controller, and turn one with Enter or A. Or tap it.
+- A **dewdrop** turns the light and lets it through as well.
+- **Hint** shows one mirror to turn.
+- **Two together**: each of you can turn only your own mirrors, so you have to talk. The second player uses another controller, or T F G H and R on the keyboard.
+
+## How it works
+
+`game.js` makes each garden from its number, so garden 12 is the same for everyone. It only keeps gardens it has solved, and it knows the fewest turns. `app.js` draws them.
+
+It also comes with Nomad: pick it in **Create Drive**, or under **Add a game** in [TV mode](/docs/api/beginner/tv-mode/).
+
+## Source
+
+<Tabs>
+<TabItem label="/index.html">
+
+<ReadCode path="/templates/moonbeam/index.html" lang="html" />
+
+</TabItem>
+<TabItem label="/index.json">
+
+<ReadCode path="/templates/moonbeam/index.json" lang="json" />
+
+</TabItem>
+<TabItem label="/app.js">
+
+<ReadCode path="/templates/moonbeam/app.js" lang="js" />
+
+</TabItem>
+<TabItem label="/game.js">
+
+<ReadCode path="/templates/moonbeam/game.js" lang="js" />
+
+</TabItem>
+<TabItem label="/style.css">
+
+<ReadCode path="/templates/moonbeam/style.css" lang="css" />
+
+</TabItem>
+<TabItem label="LICENSE">
+
+<ReadCode path="/templates/LICENSE" lang="txt" />
+
+</TabItem>
+</Tabs>

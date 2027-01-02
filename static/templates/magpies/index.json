@@ -1,0 +1,6 @@
+{
+  "title": "Magpies",
+  "type": "nomad.dev/magpies",
+  "fallback": "/index.html",
+  "app": { "kind": "game", "cover": "/cover.svg", "players": 4, "input": "controller" }
+}

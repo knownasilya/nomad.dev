@@ -1,0 +1,72 @@
+---
+title: Magpies
+description: A scramble for shiny things, for one to four players with game controllers.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components'
+import ReadCode from '~/components/ReadCode.astro'
+import CreateDrive from '~/components/CreateDrive.astro'
+
+
+<CreateDrive
+  root="/templates/magpies"
+  title="Magpies"
+  files={[
+    '/index.html',
+    '/index.json',
+    '/app.js',
+    '/game.js',
+    '/style.css',
+    '/cover.svg'
+  ]}
+/>
+
+You are a magpie. Carry shiny things home to your nest, and have the fullest nest when the time runs out. Computer birds take the empty places, so it works alone too.
+
+- **Fly** with a stick, the arrow keys or a finger.
+- **Swoop** with A, Enter or a tap. Swoop into another bird and it drops all it carries.
+- **Steal** one thing by swooping over another nest.
+- A full beak is slow, and the cat scares everyone.
+
+For more players, press any button on another controller before you start.
+
+## How it works
+
+`game.js` is the whole game with no drawing in it: `step()` moves everything by a moment. `app.js` draws it, and reads each player with [`nomad.input.read(player)`](/docs/api/apis/nomad.input/). To change how it plays, start with the numbers at the top of `game.js`.
+
+It also comes with Nomad: pick it in **Create Drive**, or under **Add a game** in [TV mode](/docs/api/beginner/tv-mode/).
+
+## Source
+
+<Tabs>
+<TabItem label="/index.html">
+
+<ReadCode path="/templates/magpies/index.html" lang="html" />
+
+</TabItem>
+<TabItem label="/index.json">
+
+<ReadCode path="/templates/magpies/index.json" lang="json" />
+
+</TabItem>
+<TabItem label="/app.js">
+
+<ReadCode path="/templates/magpies/app.js" lang="js" />
+
+</TabItem>
+<TabItem label="/game.js">
+
+<ReadCode path="/templates/magpies/game.js" lang="js" />
+
+</TabItem>
+<TabItem label="/style.css">
+
+<ReadCode path="/templates/magpies/style.css" lang="css" />
+
+</TabItem>
+<TabItem label="LICENSE">
+
+<ReadCode path="/templates/LICENSE" lang="txt" />
+
+</TabItem>
+</Tabs>
