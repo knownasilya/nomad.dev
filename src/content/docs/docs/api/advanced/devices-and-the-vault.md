@@ -3,7 +3,7 @@ title: Devices & the Vault
 description: Link multiple devices to one identity so they all read and edit your spaces and drives.
 ---
 
-Nomad lets you link several **Devices** (computers, phones) to one identity, so every Device can read and edit all of your Spaces and Drives. This page explains the model and how linking works.
+Nomad lets you link several **Devices** (computers, phones, TVs) to one identity, so every Device can read and edit all of your Spaces and Drives. This page explains the model and how linking works.
 
 ## The Vault
 
@@ -28,6 +28,11 @@ Linking uses an encrypted, approval-gated handshake (built on Holepunch's `blind
 2. On the new Device, enter that code (Nomad mobile offers the same flow under its **Devices** screen).
 3. The new Device appears as a **pending request** on the first Device. You approve it there — possessing the invite is not enough on its own.
 4. Once approved, the new Device becomes a Writer of your Vault and every Space, and starts syncing.
+
+### Adding a TV
+
+An invite code is too long to type with a remote, so a TV does it the other way round: it shows a short code, which you type under
+**Settings → Devices → Add a TV** or scan with a linked phone. Typing it is the approval. See [TV mode](/docs/api/beginner/tv-mode/#on-an-android-tv).
 
 ## Removing a device
 

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Link your TV to Nomad</title>
+    <link rel="icon" href="/logo.png" />
+    <link rel="stylesheet" href="/invite/invite.css" />
+    <!--
+      What the QR code on a TV opens (ADR-0065 in the nomad repo). The TV's code is in this page's URL
+      fragment, which the browser never sends to the server, so nothing from another origin may load
+      here: the CSP in /_headers.
+    -->
+    <script type="module" src="/tv/tv.js"></script>
+  </head>
+  <body>
+    <main class="card" aria-live="polite">
+      <a class="brand" href="/"><img src="/logo.png" alt="" width="28" height="28" /> Nomad</a>
+
+      <section id="link" hidden>
+        <h1>Link your TV</h1>
+        <p>The code on your TV is <strong id="code"></strong>.</p>
+        <p><a id="open" class="button primary" href="#">Open in Nomad</a></p>
+        <h2>That did nothing?</h2>
+        <p class="muted">
+          Nomad needs to be on this phone, and linked to your computer. You can also type the code on your computer: in Nomad, open
+          Settings, then Devices, and look for Add a TV.
+        </p>
+        <p><a class="button" href="https://github.com/knownasilya/nomad/releases/latest">Get Nomad</a></p>
+      </section>
+
+      <section id="problem" hidden>
+        <h1>No TV code here</h1>
+        <p class="muted">Open Nomad on your TV and scan the QR code it shows.</p>
+        <p><a href="/">What's Nomad?</a></p>
+      </section>
+    </main>
+  </body>
+</html>

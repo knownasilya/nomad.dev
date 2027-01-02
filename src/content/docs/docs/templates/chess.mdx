@@ -16,6 +16,9 @@ import CreateDrive from '~/components/CreateDrive.astro'
     '/index.html',
     '/index.json',
     '/app.js',
+    '/board3d.js',
+    '/pieces3d.js',
+    '/three.js',
     '/rules.js',
     '/engine.js',
     '/style.css',
@@ -25,6 +28,11 @@ import CreateDrive from '~/components/CreateDrive.astro'
 />
 
 Chess for a desk, a phone or the couch. Use the mouse, touch, the arrow keys, a TV remote or a game controller.
+
+The board is wood, lit by a lamp, with pieces that stand on it: by day in a light room, in the evening (your
+computer's dark mode) in a dim one. Drag the board to look at it from another side, scroll to come closer, and
+double-click the table to go back. Pick **Flat board** in the menu for a plain board, which is also what you get
+where 3D isn't available.
 
 - **Play the computer** at three levels, as White or Black.
 - **Two players here** take turns at one screen.
@@ -45,7 +53,8 @@ Anyone else with the drive's link can watch.
 - `rules.js` is the rules: a position, its legal moves, and when a game is over.
 - `engine.js` is the computer. It runs in a worker, so the board never stops while it thinks.
 - `objects/match.js` is the game between two devices, a [durable object](/docs/api/apis/nomad.objects/). It decides who sits where and whose turn it is.
-- `app.js` draws the board. Every square is a button, so [`nomad.input.navigate()`](/docs/api/apis/nomad.input/) is all a remote or a controller needs.
+- `board3d.js` draws the board in 3D with [three.js](https://threejs.org), and `pieces3d.js` makes the pieces: most are turned on a lathe from a list of points, and the knight is carved from a formula. There are no model or picture files. `three.js` is the part of the library they use, kept in the drive so nothing loads from elsewhere.
+- `app.js` is the rest: whose turn it is, the panel, and the flat board. Every square is a button, so [`nomad.input.navigate()`](/docs/api/apis/nomad.input/) is all a remote or a controller needs.
 
 It also comes with Nomad: pick it in **Create Drive**, or under **Add a game** in [TV mode](/docs/api/beginner/tv-mode/).
 
@@ -65,6 +74,16 @@ It also comes with Nomad: pick it in **Create Drive**, or under **Add a game** i
 <TabItem label="/app.js">
 
 <ReadCode path="/templates/chess/app.js" lang="js" />
+
+</TabItem>
+<TabItem label="/board3d.js">
+
+<ReadCode path="/templates/chess/board3d.js" lang="js" />
+
+</TabItem>
+<TabItem label="/pieces3d.js">
+
+<ReadCode path="/templates/chess/pieces3d.js" lang="js" />
 
 </TabItem>
 <TabItem label="/rules.js">
