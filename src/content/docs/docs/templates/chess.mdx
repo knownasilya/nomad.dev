@@ -1,0 +1,114 @@
+---
+title: Chess
+description: Chess against the computer, with someone next to you, or with a friend on another device.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components'
+import ReadCode from '~/components/ReadCode.astro'
+import CreateDrive from '~/components/CreateDrive.astro'
+
+
+<CreateDrive
+  root="/templates/chess"
+  title="Chess"
+  collaborative
+  files={[
+    '/index.html',
+    '/index.json',
+    '/app.js',
+    '/board3d.js',
+    '/pieces3d.js',
+    '/three.js',
+    '/rules.js',
+    '/engine.js',
+    '/style.css',
+    '/cover.svg',
+    '/objects/match.js'
+  ]}
+/>
+
+Chess for a desk, a phone or the couch. Use the mouse, touch, the arrow keys, a TV remote or a game controller.
+
+The board is wood, lit by a lamp, with pieces that stand on it: by day in a light room, in the evening (your
+computer's dark mode) in a dim one. Drag the board to look at it from another side, scroll to come closer, and
+double-click the table to go back. Pick **Flat board** in the menu for a plain board, which is also what you get
+where 3D isn't available.
+
+- **Play the computer** at three levels, as White or Black.
+- **Two players here** take turns at one screen.
+- **Two devices**: each of you opens the drive and picks a side. The game waits for you if one of you leaves.
+
+## Play a friend on another device
+
+Your friend needs to be able to edit the drive, because every move is kept in it.
+
+1. Create the drive and open it.
+2. In its site info, under **Editors**, make an invite link and send it to your friend.
+3. Both of you pick **Two devices** and take a side.
+
+Anyone else with the drive's link can watch.
+
+## How it works
+
+- `rules.js` is the rules: a position, its legal moves, and when a game is over.
+- `engine.js` is the computer. It runs in a worker, so the board never stops while it thinks.
+- `objects/match.js` is the game between two devices, a [durable object](/docs/api/apis/nomad.objects/). It decides who sits where and whose turn it is.
+- `board3d.js` draws the board in 3D with [three.js](https://threejs.org), and `pieces3d.js` makes the pieces: most are turned on a lathe from a list of points, and the knight is carved from a formula. There are no model or picture files. `three.js` is the part of the library they use, kept in the drive so nothing loads from elsewhere.
+- `app.js` is the rest: whose turn it is, the panel, and the flat board. Every square is a button, so [`nomad.input.navigate()`](/docs/api/apis/nomad.input/) is all a remote or a controller needs.
+
+It also comes with Nomad: pick it in **Create Drive**, or under **Add a game** in [TV mode](/docs/api/beginner/tv-mode/).
+
+## Source
+
+<Tabs>
+<TabItem label="/index.html">
+
+<ReadCode path="/templates/chess/index.html" lang="html" />
+
+</TabItem>
+<TabItem label="/index.json">
+
+<ReadCode path="/templates/chess/index.json" lang="json" />
+
+</TabItem>
+<TabItem label="/app.js">
+
+<ReadCode path="/templates/chess/app.js" lang="js" />
+
+</TabItem>
+<TabItem label="/board3d.js">
+
+<ReadCode path="/templates/chess/board3d.js" lang="js" />
+
+</TabItem>
+<TabItem label="/pieces3d.js">
+
+<ReadCode path="/templates/chess/pieces3d.js" lang="js" />
+
+</TabItem>
+<TabItem label="/rules.js">
+
+<ReadCode path="/templates/chess/rules.js" lang="js" />
+
+</TabItem>
+<TabItem label="/engine.js">
+
+<ReadCode path="/templates/chess/engine.js" lang="js" />
+
+</TabItem>
+<TabItem label="/style.css">
+
+<ReadCode path="/templates/chess/style.css" lang="css" />
+
+</TabItem>
+<TabItem label="/objects/match.js">
+
+<ReadCode path="/templates/chess/objects/match.js" lang="js" />
+
+</TabItem>
+<TabItem label="LICENSE">
+
+<ReadCode path="/templates/LICENSE" lang="txt" />
+
+</TabItem>
+</Tabs>

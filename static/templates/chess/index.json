@@ -1,0 +1,7 @@
+{
+  "title": "Chess",
+  "type": "nomad.dev/chess",
+  "fallback": "/index.html",
+  "collaborative": true,
+  "app": { "kind": "game", "cover": "/cover.svg", "players": 2, "input": "remote" }
+}
