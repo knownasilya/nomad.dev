@@ -3,6 +3,7 @@ title: News
 description: Developer news for Nomad Browser.
 ---
 
+- [Nomad 1.88: TV mode](/posts/whats-new-in-1-88/) (January 2, 2027)
 - [Nomad 1.87: Faster, with widgets in the sidebar](/posts/whats-new-in-1-87/) (December 29, 2026)
 - [Nomad 1.86: Better saved passwords](/posts/whats-new-in-1-86/) (December 29, 2026)
 - [Nomad 1.85: Dictation and passwords everywhere](/posts/whats-new-in-1-85/) (December 29, 2026)
